@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: General Insurance Principles | 2-20 Exam Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .subtitle { opacity: 0.9; font-size: 1.2rem; }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        .stat {
+            background: rgba(255,255,255,0.15);
+            padding: 10px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            transition: width 0.3s;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .question {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .option {
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.05rem;
+        }
+        .option:hover:not(.disabled) {
+            border-color: #667eea;
+            background: #f7fafc;
+            transform: translateX(5px);
+        }
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .option.correct {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+        .option.correct .option-letter {
+            background: #10b981;
+            color: white;
+        }
+        .option.wrong {
+            border-color: #ef4444;
+            background: #fee2e2;
+        }
+        .option.wrong .option-letter {
+            background: #ef4444;
+            color: white;
+        }
+        .option.disabled {
+            cursor: default;
+            opacity: 0.6;
+        }
+        .explanation {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+        .explanation.show { display: block; }
+        .explanation-title {
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .explanation-text {
+            color: #1e3a8a;
+            line-height: 1.7;
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.02);
+        }
+        .results {
+            text-align: center;
+        }
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: 900;
+            margin: 30px auto;
+        }
+        .results-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: #1a202c;
+        }
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .results-stat {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .results-stat-label {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-bottom: 5px;
+        }
+        .results-stat-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #1a202c;
+        }
+        .missed-questions {
+            text-align: left;
+            margin-top: 40px;
+        }
+        .missed-question {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .back-link {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        .back-link:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to All Modules</a>
+        
+        <header>
+            <h1>Module 1: General Insurance Principles</h1>
+            <p class="subtitle">Foundation concepts for all insurance</p>
+        </header>
+
+        <div id="quiz">
+            <div class="stats">
+                <div class="stat">Question: <strong id="current">1</strong> / <strong id="total">35</strong></div>
+                <div class="stat">Correct: <strong id="score">0</strong></div>
+                <div class="stat">Streak: <strong id="streak">0</strong></div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+
+            <div class="card">
+                <div class="question" id="question"></div>
+                <div class="options" id="options"></div>
+                <div class="explanation" id="explanation">
+                    <div class="explanation-title">✓ Explanation</div>
+                    <div class="explanation-text" id="explanation-text"></div>
+                </div>
+                <button class="btn" id="next-btn" style="display:none;">Next Question →</button>
+            </div>
+        </div>
+
+        <div id="results" style="display:none;">
+            <div class="card results">
+                <div class="results-title" id="results-title"></div>
+                <div class="score-circle" id="final-score"></div>
+                
+                <div class="results-stats">
+                    <div class="results-stat">
+                        <div class="results-stat-label">Your Score</div>
+                        <div class="results-stat-value" id="percent-score"></div>
+                    </div>
+                    <div class="results-stat">
+                        <div class="results-stat-label">Correct</div>
+                        <div class="results-stat-value" id="correct-count"></div>
+                    </div>
+                    <div class="results-stat">
+                        <div class="results-stat-label">Best Streak</div>
+                        <div class="results-stat-value" id="best-streak"></div>
+                    </div>
+                </div>
+
+                <div id="missed-container"></div>
+
+                <button class="btn" onclick="location.reload()">Retake Module</button>
+                <button class="btn" onclick="location.href='index.html'" style="background: linear-gradient(135deg, #10b981, #059669); margin-top: 10px;">Back to All Modules</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {q:"The primary purpose of insurance is to:",o:["Eliminate all risk","Transfer the financial burden of loss from an individual to an insurance company","Prevent accidents","Guarantee profits"],a:1,e:"Insurance transfers financial consequences of loss from the individual to the insurer for a premium. It provides financial protection but doesn't eliminate risk or prevent losses."},
+            {q:"A pure risk involves:",o:["The possibility of gain or loss","Only the possibility of loss or no loss","Guaranteed profit","No financial impact"],a:1,e:"Pure risks (fire, theft, death) involve only loss or no loss—no chance of gain. Speculative risks (stocks, gambling) involve possible gain OR loss and aren't insurable."},
+            {q:"Gambling on sports is an example of:",o:["Pure risk","Speculative risk","Insurable risk","No risk"],a:1,e:"Gambling is speculative risk—you can gain (win) or lose money. Insurance only covers pure risks where there's no profit opportunity from the event."},
+            {q:"The Law of Large Numbers allows insurers to:",o:["Charge lower premiums","Predict losses more accurately as the pool of exposures increases","Insure only large corporations","Avoid catastrophic losses"],a:1,e:"Law of Large Numbers: as exposure units increase, actual results more closely match expected results, enabling accurate pricing and loss prediction."},
+            {q:"A peril is BEST defined as:",o:["A condition increasing loss likelihood","The direct cause of loss","The financial loss itself","Careless attitude"],a:1,e:"Perils are causes of loss: fire, windstorm, theft, collision, lightning. Hazards are conditions that increase peril likelihood or severity."},
+            {q:"Icy steps are an example of a:",o:["Peril","Physical hazard","Moral hazard","Morale hazard"],a:1,e:"Physical hazards are tangible conditions that increase loss likelihood/severity. Icy steps increase slip-and-fall probability."},
+            {q:"An insured who stops locking doors because they have theft insurance demonstrates:",o:["Physical hazard","Moral hazard","Morale hazard","No hazard"],a:2,e:"Morale hazard is carelessness/indifference enabled by insurance. Not fraudulent (moral hazard), just careless behavior."},
+            {q:"An insured who deliberately causes loss to collect insurance demonstrates:",o:["Physical hazard","Morale hazard","Moral hazard","Acceptable behavior"],a:2,e:"Moral hazard involves dishonesty, fraud, or criminal intent. Arson for insurance profit is the classic moral hazard example."},
+            {q:"For a risk to be ideally insurable, which is required?",o:["Loss must be intentional","Loss must be catastrophic to insurer","Loss must be definite and measurable","Losses must be frequent"],a:2,e:"Ideally insurable: definite and measurable, accidental, not catastrophic to insurer, large number of similar exposures, economically feasible."},
+            {q:"Which is NOT characteristic of ideally insurable risk?",o:["Accidental from insured's viewpoint","Large number of similar exposures","Catastrophic to the insurer","Economically feasible"],a:2,e:"Ideally insurable risks must NOT be catastrophic to insurer. If one event bankrupts the company, it's not ideally insurable."},
+            {q:"The principle of indemnity means:",o:["Insured should profit from loss","Insured restored to same financial position as before loss","All losses paid in full","Replacement cost always paid"],a:1,e:"Indemnity restores pre-loss financial position—no better, no worse. Prevents insurance from being a profit source and reduces moral hazard."},
+            {q:"Which is an exception to indemnity?",o:["Actual cash value policies","Liability policies","Valued policies like life insurance","Deductible policies"],a:2,e:"Valued policies (life insurance, agreed-value property) pay predetermined amounts regardless of actual loss—exceptions to strict indemnity."},
+            {q:"In property insurance, insurable interest must exist:",o:["Only when policy purchased","Only when claim filed","At the time of loss","Never required"],a:2,e:"Property insurance requires insurable interest AT TIME OF LOSS. (Life insurance requires it only at issuance, not at death.)"},
+            {q:"Which demonstrates insurable interest?",o:["Interest in neighbor's house","Renter's interest in building structure","Homeowner's interest in their home","Interest in stranger's car"],a:2,e:"Insurable interest means suffering financial loss if property damaged. Homeowners have insurable interest; renters have interest in contents but not building."},
+            {q:"Subrogation allows the insurer to:",o:["Cancel policies","Pursue recovery from negligent third party after paying claim","Deny claims","Raise premiums"],a:1,e:"Subrogation transfers insured's recovery rights to insurer after claim payment. Prevents double recovery and controls premiums."},
+            {q:"If two policies cover the same loss, contribution requires:",o:["Both pay full amount","Insurers share proportionally based on limits","Insured chooses which pays","Only primary pays"],a:1,e:"Contribution prevents double recovery. Multiple insurers share proportionally: $100k + $50k policies = 2/3 and 1/3 of loss respectively."},
+            {q:"Insurance contracts are contracts of adhesion because:",o:["Both parties negotiate equally","Insurer drafts; insured accepts or rejects as written","Can be modified anytime","Are verbal"],a:1,e:"Contracts of adhesion are take-it-or-leave-it. Ambiguities construed against drafter (insurer) to protect adhering party."},
+            {q:"Insurance contracts are aleatory because:",o:["Equal value exchange","Unequal value exchange depending on chance","Always written","Unchangeable"],a:1,e:"Aleatory = unequal value exchange depending on uncertain events. Small premium can yield large claim or nothing—intentionally unequal."},
+            {q:"Insurance contracts are conditional because:",o:["No conditions exist","Insurer's duty depends on insured fulfilling obligations","Apply in certain states only","Can be voided at will"],a:1,e:"Conditional: insurer's duty to pay depends on insured fulfilling obligations—pay premiums, give notice, provide proof of loss, cooperate."},
+            {q:"Insurance contracts are unilateral because:",o:["Only one party makes enforceable promise","Both make promises","Only insured has duties","Issued in one state"],a:0,e:"Unilateral: only insurer makes legally enforceable promise. Insured has no legal obligation to pay premiums (but must to keep coverage)."},
+            {q:"Utmost good faith requires:",o:["Only insurer be honest","Only insured be honest","Both parties completely truthful with full disclosure","No special requirements"],a:2,e:"Insurance requires higher standards—BOTH parties must be completely honest with full disclosure. Concealment/misrepresentation voids contract."},
+            {q:"A material misrepresentation:",o:["Always intentional","Would have affected insurer's decision or premium","Must be written","Has no effect"],a:1,e:"Material misrepresentations are false statements about facts that would have affected underwriting. Can void policy."},
+            {q:"Failing to disclose a known material fact is:",o:["Waiver","Concealment","Estoppel","Acceptable"],a:1,e:"Concealment is intentionally failing to disclose known material facts. Like misrepresentation, can void contract."},
+            {q:"Waiver is:",o:["Involuntary loss of right","Intentional, voluntary relinquishment of known right","Policy provision","Premium payment"],a:1,e:"Waiver = voluntarily giving up known right. Example: Accepting late premium waives right to cancel for non-payment at that time."},
+            {q:"Estoppel prevents a party from:",o:["Filing claims","Denying facts previously asserted when another relied on them","Paying claims","Issuing policies"],a:1,e:"Estoppel bars contradicting previous statements/actions when another reasonably relied on them to their detriment. Often paired with waiver."},
+            {q:"Which part contains the insurer's basic promise?",o:["Declarations","Insuring Agreement","Conditions","Exclusions"],a:1,e:"Insuring Agreement = core promise of coverage. DICEE: Declarations, Insuring Agreement, Conditions, Exclusions, Endorsements."},
+            {q:"Declarations page typically includes all EXCEPT:",o:["Named insured and address","Policy period","Coverage exclusions","Premium amount"],a:2,e:"Declarations = personalized who/what/where/when/how much. Exclusions are in their own policy section."},
+            {q:"Exclusions:",o:["Broaden coverage","Eliminate coverage for specific perils/property/situations","Lower deductibles","Are optional"],a:1,e:"Exclusions remove coverage for: uninsurable risks (war, intentional acts), duplicate coverage, catastrophic losses, risks covered elsewhere."},
+            {q:"Endorsements:",o:["Cancel policy","Modify original policy terms","Replace Declarations","Set premium"],a:1,e:"Endorsements (riders) modify, add, or delete policy provisions. Become part of contract and override conflicting language."},
+            {q:"Named-perils policy covers:",o:["All risks except exclusions","Only specific listed perils","Only named insureds","Everything"],a:1,e:"Named-perils = only listed causes of loss covered. If not listed, not covered."},
+            {q:"Open-perils (all-risk) policy:",o:["Covers only named perils","Covers all causes except specific exclusions","Has no exclusions","Costs less"],a:1,e:"Open-perils = broader coverage. ALL causes covered EXCEPT specific exclusions. Burden shifts: insurer must prove exclusion applies."},
+            {q:"In named-perils policy, who proves covered peril caused loss?",o:["Insurer","Insured","State","No proof needed"],a:1,e:"Named-perils: INSURED must prove listed peril caused loss. Open-perils: INSURER must prove exclusion applies."},
+            {q:"A deductible is:",o:["Insurer's share","Amount insured pays before insurer pays","Total premium","Policy limit"],a:1,e:"Deductibles eliminate small claims, reduce moral hazard, lower premiums, transfer part of risk to insured."},
+            {q:"Occurrence coverage triggers when:",o:["Claim filed","Injury/damage occurs during policy period","Policy issued","Claim settled"],a:1,e:"Occurrence = trigger when injury/damage happens, regardless of when reported. Claims-made = trigger when claim reported."},
+            {q:"Proximate cause is:",o:["Last event in chain","Predominant cause setting in motion unbroken chain leading to loss","Always excluded","Irrelevant"],a:1,e:"Proximate cause = initiating, dominant cause. Determines coverage when multiple causes contribute. Lightning→tree falls→house damaged = lightning is proximate cause."}
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let wrong = [];
+        let streak = 0;
+        let bestStreak = 0;
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('current').textContent = currentQuestion + 1;
+            document.getElementById('total').textContent = questions.length;
+            document.getElementById('question').textContent = q.q;
+            
+            const optionsHtml = q.o.map((opt, idx) => `
+                <div class="option" onclick="selectAnswer(${idx})">
+                    <div class="option-letter">${String.fromCharCode(65 + idx)}</div>
+                    <div>${opt}</div>
+                </div>
+            `).join('');
+            document.getElementById('options').innerHTML = optionsHtml;
+            
+            document.getElementById('explanation').classList.remove('show');
+            document.getElementById('next-btn').style.display = 'none';
+            
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function selectAnswer(idx) {
+            const q = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach(opt => opt.classList.add('disabled'));
+            
+            if (idx === q.a) {
+                options[idx].classList.add('correct');
+                score++;
+                streak++;
+                bestStreak = Math.max(bestStreak, streak);
+                document.getElementById('score').textContent = score;
+                document.getElementById('streak').textContent = streak;
+            } else {
+                options[idx].classList.add('wrong');
+                options[q.a].classList.add('correct');
+                wrong.push({...q, chosen: idx});
+                streak = 0;
+                document.getElementById('streak').textContent = streak;
+            }
+            
+            document.getElementById('explanation-text').textContent = q.e;
+            document.getElementById('explanation').classList.add('show');
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        document.getElementById('next-btn').onclick = function() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        };
+
+        function showResults() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            const percent = Math.round((score / questions.length) * 100);
+            document.getElementById('final-score').textContent = percent + '%';
+            document.getElementById('percent-score').textContent = percent + '%';
+            document.getElementById('correct-count').textContent = `${score}/${questions.length}`;
+            document.getElementById('best-streak').textContent = bestStreak;
+            
+            const title = percent >= 70 ? '🎉 PASSING!' : percent >= 60 ? '📚 CLOSE!' : '💪 KEEP STUDYING!';
+            document.getElementById('results-title').textContent = title;
+            
+            if (wrong.length > 0) {
+                const missedHtml = `
+                    <div class="missed-questions">
+                        <h3 style="margin-bottom: 20px; font-size: 1.5rem;">Review Missed (${wrong.length})</h3>
+                        ${wrong.map(w => `
+                            <div class="missed-question">
+                                <div style="font-weight: 700; margin-bottom: 10px;">${w.q}</div>
+                                <div style="color: #dc2626; margin-bottom: 5px;">❌ Your: ${w.o[w.chosen]}</div>
+                                <div style="color: #059669; margin-bottom: 10px;">✅ Correct: ${w.o[w.a]}</div>
+                                <div style="font-style: italic; color: #4b5563;">${w.e}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                document.getElementById('missed-container').innerHTML = missedHtml;
+            }
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>

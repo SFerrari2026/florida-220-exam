@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Auto Insurance | 2-20 Exam Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { text-align: center; color: white; margin-bottom: 30px; }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .subtitle { opacity: 0.9; font-size: 1.2rem; }
+        .stats { display: flex; justify-content: space-between; margin-bottom: 20px; color: white; font-size: 0.9rem; }
+        .stat { background: rgba(255,255,255,0.15); padding: 10px 20px; border-radius: 10px; backdrop-filter: blur(10px); }
+        .progress-bar { height: 8px; background: rgba(255,255,255,0.2); border-radius: 10px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.3s; }
+        .card { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .question { font-size: 1.4rem; font-weight: 700; color: #1a202c; margin-bottom: 30px; line-height: 1.6; }
+        .options { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+        .option { padding: 20px; border: 2px solid #e2e8f0; border-radius: 12px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 15px; font-size: 1.05rem; }
+        .option:hover:not(.disabled) { border-color: #f5576c; background: #f7fafc; transform: translateX(5px); }
+        .option-letter { width: 40px; height: 40px; border-radius: 10px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+        .option.correct { border-color: #10b981; background: #d1fae5; }
+        .option.correct .option-letter { background: #10b981; color: white; }
+        .option.wrong { border-color: #ef4444; background: #fee2e2; }
+        .option.wrong .option-letter { background: #ef4444; color: white; }
+        .option.disabled { cursor: default; opacity: 0.6; }
+        .explanation { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 20px; border-radius: 10px; margin-top: 20px; display: none; }
+        .explanation.show { display: block; }
+        .explanation-title { font-weight: 700; color: #1e40af; margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .explanation-text { color: #1e3a8a; line-height: 1.7; }
+        .btn { background: linear-gradient(135deg, #f093fb, #f5576c); color: white; padding: 16px 40px; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 700; cursor: pointer; width: 100%; margin-top: 20px; transition: transform 0.2s; }
+        .btn:hover { transform: scale(1.02); }
+        .results { text-align: center; }
+        .score-circle { width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, #f093fb, #f5576c); color: white; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; margin: 30px auto; }
+        .results-title { font-size: 2.5rem; font-weight: 900; margin-bottom: 20px; color: #1a202c; }
+        .results-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0; }
+        .results-stat { background: #f7fafc; padding: 20px; border-radius: 12px; }
+        .results-stat-label { font-size: 0.85rem; color: #718096; margin-bottom: 5px; }
+        .results-stat-value { font-size: 2rem; font-weight: 900; color: #1a202c; }
+        .missed-questions { text-align: left; margin-top: 40px; }
+        .missed-question { background: #fef2f2; border-left: 4px solid #ef4444; padding: 20px; border-radius: 10px; margin-bottom: 15px; }
+        .back-link { display: inline-block; color: white; text-decoration: none; margin-bottom: 20px; font-weight: 600; opacity: 0.9; }
+        .back-link:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to All Modules</a>
+        
+        <header>
+            <h1>Module 4: Auto Insurance</h1>
+            <p class="subtitle">Florida PIP/PDL, PAP, Coverages & Requirements</p>
+        </header>
+
+        <div id="quiz">
+            <div class="stats">
+                <div class="stat">Question: <strong id="current">1</strong> / <strong id="total">50</strong></div>
+                <div class="stat">Correct: <strong id="score">0</strong></div>
+                <div class="stat">Streak: <strong id="streak">0</strong></div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+
+            <div class="card">
+                <div class="question" id="question"></div>
+                <div class="options" id="options"></div>
+                <div class="explanation" id="explanation">
+                    <div class="explanation-title">✓ Explanation</div>
+                    <div class="explanation-text" id="explanation-text"></div>
+                </div>
+                <button class="btn" id="next-btn" style="display:none;">Next Question →</button>
+            </div>
+        </div>
+
+        <div id="results" style="display:none;">
+            <div class="card results">
+                <div class="results-title" id="results-title"></div>
+                <div class="score-circle" id="final-score"></div>
+                
+                <div class="results-stats">
+                    <div class="results-stat">
+                        <div class="results-stat-label">Your Score</div>
+                        <div class="results-stat-value" id="percent-score"></div>
+                    </div>
+                    <div class="results-stat">
+                        <div class="results-stat-label">Correct</div>
+                        <div class="results-stat-value" id="correct-count"></div>
+                    </div>
+                    <div class="results-stat">
+                        <div class="results-stat-label">Best Streak</div>
+                        <div class="results-stat-value" id="best-streak"></div>
+                    </div>
+                </div>
+
+                <div id="missed-container"></div>
+
+                <button class="btn" onclick="location.reload()">Retake Module</button>
+                <button class="btn" onclick="location.href='index.html'" style="background: linear-gradient(135deg, #10b981, #059669); margin-top: 10px;">Back to All Modules</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {q:"Florida requires minimum auto insurance of:",o:["$10,000 PIP and $10,000 PDL","$25,000 BI and $50,000 PD","$50,000 BI and $100,000 PD","No minimum required"],a:0,e:"Florida is a no-fault state requiring $10,000 Personal Injury Protection (PIP) and $10,000 Property Damage Liability (PDL). Bodily injury coverage is NOT required unless you've had license suspension."},
+            {q:"Personal Injury Protection (PIP) in Florida covers:",o:["Only the named insured","Medical expenses and lost wages for the insured and passengers, regardless of fault","Only bodily injury to others","Property damage only"],a:1,e:"PIP is no-fault coverage paying 80% of medical expenses and 60% of lost wages up to $10,000 for the insured and passengers, regardless of who caused the accident."},
+            {q:"Florida PIP covers what percentage of medical expenses?",o:["60%","70%","80%","100%"],a:2,e:"Florida PIP pays 80% of reasonable medical expenses and 60% of lost wages, up to the policy limit ($10,000 minimum)."},
+            {q:"Property Damage Liability (PDL) in Florida covers:",o:["Damage to the insured's car","Damage the insured causes to others' property","Medical expenses","Theft of the insured's car"],a:1,e:"PDL covers damage the insured legally causes to others' property (other vehicles, buildings, fences). Does NOT cover the insured's own vehicle."},
+            {q:"Bodily Injury (BI) liability coverage in Florida is:",o:["Always required","Required only after certain violations or at-fault accidents","Included in PIP","Never needed"],a:1,e:"BI is not initially required in Florida but becomes mandatory after license suspension/revocation, DUI, at-fault accident without insurance, or traffic violations."},
+            {q:"Split limits of 25/50/25 mean:",o:["$25k per person BI, $50k per accident BI, $25k PD","$25k total coverage","$25k deductible","$25k PIP only"],a:0,e:"Split limits: $25,000 per person for BI, $50,000 per accident for BI, $25,000 for PD. First number = per person, second = per accident, third = property damage."},
+            {q:"Collision coverage pays for:",o:["Damage from hitting another vehicle or object, regardless of fault","Only if the other driver is at fault","Theft and vandalism","Medical expenses"],a:0,e:"Collision covers damage to the insured's vehicle from collision with another vehicle or object, regardless of who's at fault. Subject to deductible."},
+            {q:"Comprehensive (Other Than Collision) coverage pays for:",o:["Collision damage","Damage from theft, vandalism, fire, flood, falling objects, animal strikes","Only total losses","Medical expenses"],a:1,e:"Comprehensive covers non-collision perils: theft, vandalism, fire, flood, hail, windstorm, glass breakage, hitting an animal. Subject to deductible."},
+            {q:"An insured hits a deer. This loss is covered under:",o:["Collision","Comprehensive","Liability","Not covered"],a:1,e:"Hitting an animal (deer, dog, etc.) is covered under comprehensive, not collision. Swerving to avoid and hitting a tree would be collision."},
+            {q:"Uninsured Motorist (UM) coverage protects the insured:",o:["When they cause an accident","When hit by a driver with no insurance or a hit-and-run driver","For property damage only","Only for total loss"],a:1,e:"UM covers the insured's injuries when hit by an uninsured driver, underinsured driver, or hit-and-run driver. Not required in Florida but must be offered."},
+            {q:"Underinsured Motorist (UIM) coverage applies when:",o:["The at-fault driver has no insurance","The at-fault driver has insurance but limits are insufficient to cover the insured's damages","The insured is uninsured","For property damage"],a:1,e:"UIM kicks in when the at-fault driver has insurance but their limits are too low to fully compensate the insured's damages."},
+            {q:"Medical Payments (Med Pay) coverage:",o:["Is the same as PIP","Pays medical expenses for the insured and passengers regardless of fault, with no deductible","Covers property damage","Is mandatory in Florida"],a:1,e:"Med Pay pays medical expenses regardless of fault, no deductible. Differs from PIP: no lost wage coverage, not mandatory in FL, simpler coverage."},
+            {q:"A Personal Auto Policy (PAP) covers:",o:["Only the named insured","The named insured, family members, and permissive users","Commercial vehicles","Anyone"],a:1,e:"PAP covers: named insured, resident spouse, resident family members, and anyone using the covered auto with permission."},
+            {q:"An SR-22 is:",o:["A type of vehicle","A certificate of financial responsibility filed with the state","An insurance policy","A drivers license"],a:1,e:"SR-22 is a certificate proving the driver carries required liability insurance, filed by the insurer with the state. Required after DUI, license suspension, or serious violations."},
+            {q:"Rental reimbursement coverage pays:",o:["For damage to a rental car","Daily rental expenses while the insured's car is being repaired after a covered loss","For all rental costs","Only if at fault"],a:1,e:"Rental reimbursement pays a daily amount (e.g., $30/day) for rental car expenses while the insured's vehicle is being repaired from a covered loss."},
+            {q:"Towing and labor coverage pays for:",o:["All towing costs","Towing and roadside assistance when the vehicle breaks down or is disabled","Rental cars","Medical expenses"],a:1,e:"Towing and labor covers towing, jump starts, flat tire changes, lockout service, fuel delivery. Typically has per-incident limits ($75-$100)."},
+            {q:"The insured's car is totaled. Actual cash value (ACV) pays:",o:["Original purchase price","Replacement cost","Current market value minus depreciation","Loan balance"],a:2,e:"ACV = current market value of the vehicle before the loss, minus depreciation. May be less than loan balance (gap coverage addresses this)."},
+            {q:"GAP coverage pays:",o:["For all repairs","The difference between ACV and the loan/lease balance when the car is totaled","For rental cars","Medical expenses"],a:1,e:"GAP (Guaranteed Asset Protection) covers the gap when the vehicle is totaled and ACV is less than what's owed on the loan/lease."},
+            {q:"Custom equipment coverage:",o:["Is included in standard coverage","Provides additional coverage for custom parts and equipment beyond standard policy limits","Covers collision only","Is not available"],a:1,e:"Custom equipment coverage (or custom parts and equipment) provides additional limits for non-factory upgrades: sound systems, wheels, lifts, etc."},
+            {q:"A permissive user is:",o:["Anyone who steals the car","Someone who uses the car with the owner's permission","Only family members","Not covered"],a:1,e:"Permissive users are covered under PAP if they use the vehicle with the named insured's permission. Excludes theft and unauthorized use."},
+            {q:"Omnibus clause provides coverage to:",o:["Only the named insured","The named insured and anyone using the car with permission","Commercial vehicles only","No one"],a:1,e:"The omnibus clause extends liability coverage to permissive users, protecting the named insured from liability when others drive with permission."},
+            {q:"An excluded driver is:",o:["Always covered","Specifically excluded by endorsement; coverage does NOT apply if they drive","Covered under comprehensive only","Required to be listed"],a:1,e:"Excluded drivers are specifically named on the policy and have NO coverage. Used to exclude high-risk household members to reduce premium."},
+            {q:"Newly acquired vehicles are automatically covered for:",o:["No time period","14 days","30 days","Until reported"],a:2,e:"PAP automatically covers newly acquired vehicles for 14-30 days (typically 30 days), provided all owned vehicles have the same coverage and the insurer is notified."},
+            {q:"The insured borrows a friend's car and causes an accident. Whose insurance pays first?",o:["The insured's policy","The friend's policy (owner's policy is primary)","Both share equally","No coverage"],a:1,e:"Auto insurance follows the car, not the driver. The vehicle owner's policy is primary; the driver's policy is excess if owner's limits are exhausted."},
+            {q:"Named non-owner coverage is for:",o:["People who own multiple cars","People who don't own a car but drive occasionally","Commercial drivers only","Rental cars"],a:1,e:"Named non-owner policies provide liability coverage for people who don't own vehicles but drive borrowed or rented cars. No physical damage coverage."},
+            {q:"Drive Other Car (DOC) coverage:",o:["Is for personal vehicles only","Extends business auto coverage to non-owned vehicles used by the insured for business","Replaces comprehensive","Is not available"],a:1,e:"DOC coverage extends the insured's business auto liability and physical damage coverage to non-owned vehicles they use for business purposes."},
+            {q:"Business use of a personal auto:",o:["Is always covered","May be excluded or require a commercial policy","Is covered by comprehensive","Requires no notification"],a:1,e:"Personal auto policies typically exclude or limit business use. Regular business use requires disclosure or a commercial auto policy."},
+            {q:"A Commercial Auto Policy (CAP) covers:",o:["Only personal vehicles","Vehicles used for business purposes","Only trucks","Residential properties"],a:1,e:"CAP covers vehicles used for business: delivery trucks, company cars, service vehicles. Broader than PAP and includes hired/non-owned autos."},
+            {q:"Hired auto coverage in a business auto policy covers:",o:["Employees' personal vehicles","Vehicles rented or leased by the business","Only owned vehicles","Customer vehicles"],a:1,e:"Hired auto coverage protects the business for liability and physical damage to vehicles they rent, lease, or hire."},
+            {q:"Non-owned auto coverage in a business policy covers:",o:["Company-owned vehicles","Employee-owned vehicles used for business purposes","Only trucks","No vehicles"],a:1,e:"Non-owned auto coverage protects the business from liability when employees use their personal vehicles for business. No physical damage coverage."},
+            {q:"The insured rear-ends another car and is 100% at fault. Which coverage pays for the other driver's medical bills?",o:["PIP","Bodily Injury Liability","Collision","Comprehensive"],a:1,e:"Bodily Injury Liability pays for injuries the insured legally causes to others when at fault. PIP pays the insured's own injuries regardless of fault."},
+            {q:"Which auto coverage has a deductible?",o:["Liability","Collision and comprehensive","PIP","Uninsured motorist"],a:1,e:"Collision and comprehensive typically have deductibles ($250-$1,000). Liability, UM, UIM, and Med Pay typically have no deductible."},
+            {q:"Betterment in auto claims means:",o:["Full replacement cost paid","Depreciation applied because new parts improve the vehicle's condition","No deductible","Enhanced coverage"],a:1,e:"Betterment = depreciation for wear/tear. When new parts replace old worn parts, the insured may pay for the betterment (improvement) portion."},
+            {q:"The garage coverage form is for:",o:["Personal garages","Auto dealers, repair shops, and parking garages","Only storage","Residential use"],a:1,e:"Garage coverage form protects auto dealers, repair shops, service stations, and parking facilities for premises and garage operations liability and owned/customer vehicles."},
+            {q:"Dealers' physical damage coverage:",o:["Covers only collision","Provides coverage for dealers' inventory vehicles","Is not available","Covers personal vehicles"],a:1,e:"Dealers' physical damage coverage protects auto dealers' inventory (vehicles held for sale) from physical damage perils."},
+            {q:"Garagekeepers coverage:",o:["Covers the garage building","Covers customers' vehicles in the insured's care, custody, or control","Covers only liability","Is not available"],a:1,e:"Garagekeepers coverage protects the insured (dealer, repair shop) for damage to customers' vehicles in their care for service, repair, parking, or storage."},
+            {q:"The insured's car is financed. The lienholder is protected by:",o:["The insured maintaining required coverage","Loss payable clause/lienholder clause","No protection","Canceling the policy"],a:1,e:"Loss payable clause (lienholder clause) names the lienholder as additional loss payee for physical damage claims, protecting their financial interest."},
+            {q:"Towing an uninsured trailer:",o:["Voids all coverage","Is typically covered under the towing vehicle's liability coverage up to the policy limit","Requires separate policy always","Is never covered"],a:1,e:"Trailers not owned by the insured are typically covered for liability when towed by a covered auto, subject to policy limits."},
+            {q:"Mexican auto insurance:",o:["US policies always cover Mexico","Is required for driving in Mexico; US policies typically don't provide coverage there","Is optional","Covers only liability"],a:1,e:"US auto policies generally don't cover driving in Mexico beyond a short border zone. Separate Mexican insurance is required by law."},
+            {q:"Stacking of UM/UIM coverage means:",o:["Higher deductibles","Combining limits from multiple vehicles to increase available coverage","Denying claims","Reducing premiums"],a:1,e:"Stacking allows combining UM/UIM limits from multiple vehicles on the same policy to increase total available coverage. Can be rejected in writing."},
+            {q:"Rental car companies offer:",o:["Free insurance always","Collision damage waiver (CDW) or loss damage waiver (LDW)","No insurance","Only liability"],a:1,e:"Rental companies offer CDW/LDW (not technically insurance) relieving renter of responsibility for damage to the rental vehicle. Personal auto or credit card may provide this coverage."},
+            {q:"The insured's teenager gets their license. The insurer must be notified:",o:["Never","Within 30-60 days or at policy renewal","Within 24 hours","Within 1 year"],a:1,e:"New drivers (household members with licenses) must be reported to the insurer, typically within 30 days or at renewal. Failure to disclose can void coverage."},
+            {q:"Personal injury protection (PIP) in Florida covers which percentage of lost wages?",o:["40%","50%","60%","80%"],a:2,e:"Florida PIP covers 60% of lost wages up to the policy limit. It covers 80% of medical expenses."},
+            {q:"An insured's vehicle is damaged by hail. This is covered under:",o:["Collision","Comprehensive","Liability","Not covered"],a:1,e:"Weather-related damage (hail, flood, windstorm) is covered under comprehensive coverage, not collision."},
+            {q:"The cost of collision coverage is primarily based on:",o:["Driver age only","Repair costs and vehicle value","Liability limits","License type"],a:1,e:"Collision premium is based on the vehicle's value and repair costs. More expensive vehicles have higher collision premiums."},
+            {q:"Cancellation of auto insurance by the insured requires:",o:["No notice","Notice to the insurer; refund of unearned premium per policy terms","Court approval","Payment of penalty"],a:1,e:"Insureds can cancel anytime by notifying the insurer. Unearned premium is refunded per policy terms (typically short-rate for insured-initiated cancellations)."},
+            {q:"The out-of-state coverage provision in PAP:",o:["Voids coverage outside Florida","Automatically provides minimum required coverage when driving in other states","Covers only liability","Reduces coverage"],a:1,e:"PAP automatically adjusts to provide minimum limits required by the state where the insured is driving, ensuring compliance with that state's laws."},
+            {q:"An employee driving a company vehicle on personal business has an accident. Coverage applies under:",o:["Employee's personal policy","Company's commercial auto policy if it includes liability coverage","No coverage","Both policies equally"],a:1,e:"The company's commercial auto policy generally covers the vehicle regardless of use (business or personal), but policy terms should be reviewed for restrictions."},
+            {q:"Death benefits under PIP:",o:["Are not provided","Are provided up to $5,000 for funeral/burial expenses","Equal the full policy limit","Require separate coverage"],a:1,e:"Florida PIP provides up to $5,000 for death/funeral expenses if a covered person dies from injuries sustained in a covered auto accident."}
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let wrong = [];
+        let streak = 0;
+        let bestStreak = 0;
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('current').textContent = currentQuestion + 1;
+            document.getElementById('total').textContent = questions.length;
+            document.getElementById('question').textContent = q.q;
+            
+            const optionsHtml = q.o.map((opt, idx) => `
+                <div class="option" onclick="selectAnswer(${idx})">
+                    <div class="option-letter">${String.fromCharCode(65 + idx)}</div>
+                    <div>${opt}</div>
+                </div>
+            `).join('');
+            document.getElementById('options').innerHTML = optionsHtml;
+            
+            document.getElementById('explanation').classList.remove('show');
+            document.getElementById('next-btn').style.display = 'none';
+            
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function selectAnswer(idx) {
+            const q = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach(opt => opt.classList.add('disabled'));
+            
+            if (idx === q.a) {
+                options[idx].classList.add('correct');
+                score++;
+                streak++;
+                bestStreak = Math.max(bestStreak, streak);
+                document.getElementById('score').textContent = score;
+                document.getElementById('streak').textContent = streak;
+            } else {
+                options[idx].classList.add('wrong');
+                options[q.a].classList.add('correct');
+                wrong.push({...q, chosen: idx});
+                streak = 0;
+                document.getElementById('streak').textContent = streak;
+            }
+            
+            document.getElementById('explanation-text').textContent = q.e;
+            document.getElementById('explanation').classList.add('show');
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        document.getElementById('next-btn').onclick = function() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        };
+
+        function showResults() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            const percent = Math.round((score / questions.length) * 100);
+            document.getElementById('final-score').textContent = percent + '%';
+            document.getElementById('percent-score').textContent = percent + '%';
+            document.getElementById('correct-count').textContent = `${score}/${questions.length}`;
+            document.getElementById('best-streak').textContent = bestStreak;
+            
+            const title = percent >= 70 ? '🎉 PASSING!' : percent >= 60 ? '📚 CLOSE!' : '💪 KEEP STUDYING!';
+            document.getElementById('results-title').textContent = title;
+            
+            if (wrong.length > 0) {
+                const missedHtml = `
+                    <div class="missed-questions">
+                        <h3 style="margin-bottom: 20px; font-size: 1.5rem;">Review Missed (${wrong.length})</h3>
+                        ${wrong.map(w => `
+                            <div class="missed-question">
+                                <div style="font-weight: 700; margin-bottom: 10px;">${w.q}</div>
+                                <div style="color: #dc2626; margin-bottom: 5px;">❌ Your: ${w.o[w.chosen]}</div>
+                                <div style="color: #059669; margin-bottom: 10px;">✅ Correct: ${w.o[w.a]}</div>
+                                <div style="font-style: italic; color: #4b5563;">${w.e}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                document.getElementById('missed-container').innerHTML = missedHtml;
+            }
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>

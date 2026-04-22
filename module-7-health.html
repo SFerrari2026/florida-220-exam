@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 7: Health Insurance | 2-20 Exam Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { text-align: center; color: white; margin-bottom: 30px; }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .subtitle { opacity: 0.9; font-size: 1.2rem; }
+        .stats { display: flex; justify-content: space-between; margin-bottom: 20px; color: white; font-size: 0.9rem; }
+        .stat { background: rgba(255,255,255,0.15); padding: 10px 20px; border-radius: 10px; backdrop-filter: blur(10px); }
+        .progress-bar { height: 8px; background: rgba(255,255,255,0.2); border-radius: 10px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.3s; }
+        .card { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .question { font-size: 1.4rem; font-weight: 700; color: #1a202c; margin-bottom: 30px; line-height: 1.6; }
+        .options { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+        .option { padding: 20px; border: 2px solid #e2e8f0; border-radius: 12px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 15px; font-size: 1.05rem; }
+        .option:hover:not(.disabled) { border-color: #667eea; background: #f7fafc; transform: translateX(5px); }
+        .option-letter { width: 40px; height: 40px; border-radius: 10px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+        .option.correct { border-color: #10b981; background: #d1fae5; }
+        .option.correct .option-letter { background: #10b981; color: white; }
+        .option.wrong { border-color: #ef4444; background: #fee2e2; }
+        .option.wrong .option-letter { background: #ef4444; color: white; }
+        .option.disabled { cursor: default; opacity: 0.6; }
+        .explanation { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 20px; border-radius: 10px; margin-top: 20px; display: none; }
+        .explanation.show { display: block; }
+        .explanation-title { font-weight: 700; color: #1e40af; margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase; }
+        .explanation-text { color: #1e3a8a; line-height: 1.7; }
+        .btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 16px 40px; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 700; cursor: pointer; width: 100%; margin-top: 20px; transition: transform 0.2s; }
+        .btn:hover { transform: scale(1.02); }
+        .results { text-align: center; }
+        .score-circle { width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); color: white; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; margin: 30px auto; }
+        .results-title { font-size: 2.5rem; font-weight: 900; margin-bottom: 20px; color: #1a202c; }
+        .results-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0; }
+        .results-stat { background: #f7fafc; padding: 20px; border-radius: 12px; }
+        .results-stat-label { font-size: 0.85rem; color: #718096; margin-bottom: 5px; }
+        .results-stat-value { font-size: 2rem; font-weight: 900; color: #1a202c; }
+        .missed-questions { text-align: left; margin-top: 40px; }
+        .missed-question { background: #fef2f2; border-left: 4px solid #ef4444; padding: 20px; border-radius: 10px; margin-bottom: 15px; }
+        .back-link { display: inline-block; color: white; text-decoration: none; margin-bottom: 20px; font-weight: 600; opacity: 0.9; }
+        .back-link:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to All Modules</a>
+        <header>
+            <h1>Module 7: Health Insurance</h1>
+            <p class="subtitle">Major Medical, Managed Care, Government Programs</p>
+        </header>
+        <div id="quiz">
+            <div class="stats">
+                <div class="stat">Question: <strong id="current">1</strong> / <strong id="total">30</strong></div>
+                <div class="stat">Correct: <strong id="score">0</strong></div>
+                <div class="stat">Streak: <strong id="streak">0</strong></div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+            <div class="card">
+                <div class="question" id="question"></div>
+                <div class="options" id="options"></div>
+                <div class="explanation" id="explanation">
+                    <div class="explanation-title">✓ Explanation</div>
+                    <div class="explanation-text" id="explanation-text"></div>
+                </div>
+                <button class="btn" id="next-btn" style="display:none;">Next Question →</button>
+            </div>
+        </div>
+        <div id="results" style="display:none;">
+            <div class="card results">
+                <div class="results-title" id="results-title"></div>
+                <div class="score-circle" id="final-score"></div>
+                <div class="results-stats">
+                    <div class="results-stat"><div class="results-stat-label">Your Score</div><div class="results-stat-value" id="percent-score"></div></div>
+                    <div class="results-stat"><div class="results-stat-label">Correct</div><div class="results-stat-value" id="correct-count"></div></div>
+                    <div class="results-stat"><div class="results-stat-label">Best Streak</div><div class="results-stat-value" id="best-streak"></div></div>
+                </div>
+                <div id="missed-container"></div>
+                <button class="btn" onclick="location.reload()">Retake Module</button>
+                <button class="btn" onclick="location.href='index.html'" style="background: linear-gradient(135deg, #10b981, #059669); margin-top: 10px;">Back to All Modules</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const questions = [
+            {q:"A deductible in health insurance is:",o:["The insurer's payment","The amount the insured pays before insurance pays","The premium","The copayment"],a:1,e:"Deductible = amount insured pays out-of-pocket before insurance begins paying. Common amounts: $500, $1000, $2500, $5000+."},
+            {q:"Coinsurance in health insurance means:",o:["The insured pays nothing","The insured and insurer share costs after the deductible (e.g., 80/20)","Full coverage","The premium amount"],a:1,e:"Coinsurance splits covered expenses after deductible. 80/20 = insurer pays 80%, insured pays 20% until out-of-pocket maximum reached."},
+            {q:"A copayment (copay) is:",o:["The deductible","A fixed dollar amount paid for specific services (e.g., $30 office visit)","The premium","Full payment"],a:1,e:"Copays are fixed amounts for services: $20 office visit, $50 ER, $10 generic drug. Don't count toward deductible typically."},
+            {q:"The out-of-pocket maximum:",o:["Is unlimited","Caps the insured's total annual cost-sharing (deductibles, coinsurance, copays)","Is the premium","Doesn't exist"],a:1,e:"Out-of-pocket max caps annual expenses. After reaching it, insurance pays 100%. ACA plans require OOP max limits."},
+            {q:"An HMO (Health Maintenance Organization) typically requires:",o:["No referrals","Selecting a primary care physician and getting referrals for specialists","Using any provider","No network"],a:1,e:"HMOs require PCP selection, referrals for specialists, and using network providers (except emergencies). Lower costs but less flexibility."},
+            {q:"A PPO (Preferred Provider Organization):",o:["Requires referrals always","Allows seeing any provider; lower costs for in-network providers","Has no network","Is the same as HMO"],a:1,e:"PPOs offer flexibility: see any provider, no referrals needed. In-network = lower costs; out-of-network = higher costs but still covered."},
+            {q:"A POS (Point of Service) plan:",o:["Has no network","Combines HMO and PPO features; requires PCP but allows out-of-network use","Is the same as HMO","Isn't a real plan type"],a:1,e:"POS hybrid: requires PCP like HMO, but allows out-of-network use like PPO (at higher cost). Middle ground between HMO and PPO."},
+            {q:"Preventive care under the ACA:",o:["Costs extra always","Must be covered at 100% with no cost-sharing for in-network","Isn't covered","Requires high deductibles"],a:1,e:"ACA requires preventive services (annual checkups, vaccinations, screenings) covered at 100% with no deductible/copay for in-network services."},
+            {q:"The ACA (Affordable Care Act) prohibits:",o:["All insurance","Denying coverage or charging more due to pre-existing conditions","Preventive care","Young adult coverage"],a:1,e:"ACA eliminated pre-existing condition exclusions and pricing. Can't be denied or charged more for health history. Essential health benefits required."},
+            {q:"COBRA allows:",o:["Free health insurance","Continuation of employer group health coverage after job loss (at employee's expense)","Medicare enrollment","Medicaid eligibility"],a:1,e:"COBRA provides temporary continuation of group health coverage (18-36 months) after qualifying events (job loss, divorce). Employee pays full premium + 2% admin fee."},
+            {q:"Medicare Part A covers:",o:["Outpatient care","Hospital inpatient, skilled nursing, hospice, some home health","Physician services","Prescription drugs"],a:1,e:"Part A = hospital insurance: inpatient hospital, skilled nursing facility (limited), hospice, some home health. Most people pay no premium (earned through taxes)."},
+            {q:"Medicare Part B covers:",o:["Hospital stays","Physician services, outpatient care, preventive services, durable medical equipment","Prescription drugs","Long-term care"],a:1,e:"Part B = medical insurance: doctor visits, outpatient services, preventive care, medical equipment, lab tests. Monthly premium required."},
+            {q:"Medicare Part C (Medicare Advantage) is:",o:["Original Medicare","Private insurance alternative to Original Medicare, often includes extras","Free coverage","Only for wealthy"],a:1,e:"Part C = Medicare Advantage: private plans approved by Medicare, covering A+B benefits, often including Part D (drugs), dental, vision, hearing."},
+            {q:"Medicare Part D covers:",o:["Hospital care","Prescription drugs","Dental only","Long-term care"],a:1,e:"Part D = prescription drug coverage. Offered through private insurance companies. Optional but recommended to avoid late enrollment penalty."},
+            {q:"Medicaid is:",o:["For seniors only","Joint federal-state program providing health coverage for low-income individuals and families","The same as Medicare","Only for children"],a:1,e:"Medicaid covers low-income individuals, families, pregnant women, elderly, disabled. Funded jointly by federal and state governments. Eligibility varies by state."},
+            {q:"A pre-existing condition is:",o:["A future illness","A health condition existing before coverage began","Not relevant anymore","Only cancer"],a:1,e:"Pre-existing conditions = health issues present before coverage starts. Under ACA, insurers can't deny coverage or charge more for pre-existing conditions."},
+            {q:"The waiting period for pre-existing conditions under ACA:",o:["Is 5 years","Is 2 years","No longer exists - banned by ACA","Is 1 year"],a:2,e:"ACA eliminated pre-existing condition exclusions and waiting periods. Coverage can't be denied or delayed due to health history."},
+            {q:"Major medical insurance:",o:["Covers only major surgery","Comprehensive coverage for medical expenses including hospital, surgery, physician services","Is supplemental only","Doesn't exist"],a:1,e:"Major medical = comprehensive health insurance covering wide range of services: hospital, surgery, doctors, tests, prescriptions. Core health coverage."},
+            {q:"A Health Savings Account (HSA) requires:",o:["Any health plan","Enrollment in a High Deductible Health Plan (HDHP)","No health insurance","Medicare enrollment"],a:1,e:"HSAs paired with HDHPs allow tax-advantaged savings for medical expenses. Contributions tax-deductible, growth tax-free, withdrawals for medical expenses tax-free."},
+            {q:"Coordination of benefits applies when:",o:["Only one policy exists","Multiple policies cover the same person; determines which pays first","No insurance exists","Only for dental"],a:1,e:"COB prevents duplicate payment when insured by multiple plans (spouse's plan, own plan). Primary pays first, secondary pays remaining up to its limits."},
+            {q:"The birthday rule determines:",o:["Premium amounts","Which parent's insurance is primary for dependent children based on whose birthday is earlier in the year","Nothing","Deductibles"],a:1,e:"Birthday rule: Parent whose birthday (month/day, not year) comes first in calendar year has primary coverage for children. If same day, plan in effect longer is primary."},
+            {q:"HIPAA (Health Insurance Portability and Accountability Act) provides:",o:["Free insurance","Protections for health information privacy and coverage portability when changing jobs","Higher premiums","Nothing"],a:1,e:"HIPAA protects health information privacy, limits pre-existing condition exclusions when changing group plans, guarantees renewability, prohibits discrimination based on health."},
+            {q:"A guaranteed renewable policy:",o:["Can be canceled anytime","Must be renewed by the insurer as long as premiums are paid","Is free","Covers everything"],a:1,e:"Guaranteed renewable: insurer must renew as long as premiums paid on time. Insurer can raise rates but only for entire class, not individuals."},
+            {q:"Noncancelable (guaranteed renewable and noncancelable) means:",o:["No coverage","Insurer must renew AND cannot increase premiums","Free coverage","Cancelable anytime"],a:1,e:"Noncancelable adds premium protection: insurer must renew AND can't raise rates (except as stated in policy). Highest renewal protection."},
+            {q:"Short-term health insurance:",o:["Replaces major medical long-term","Provides temporary coverage for gaps (job transitions), typically limited benefits","Is comprehensive ACA coverage","Lasts forever"],a:1,e:"Short-term plans bridge coverage gaps (3-12 months typically). NOT ACA-compliant, can exclude pre-existing conditions, limited benefits. Not a long-term solution."},
+            {q:"An Explanation of Benefits (EOB):",o:["Is a bill","Statement showing what services were provided, amounts charged, what insurance paid, what patient owes","Is insurance approval","Is premium notice"],a:1,e:"EOB details: services received, provider charges, allowed amounts, insurance payment, patient responsibility. NOT a bill, but shows what you may owe."},
+            {q:"Prior authorization (pre-certification) means:",o:["Not needed","Insurer must approve certain services/medications before coverage","Automatic approval","Denial"],a:1,e:"Prior authorization requires insurer approval before receiving certain services (MRI, surgery, specialty drugs). Ensures medical necessity and coverage."},
+            {q:"Usual, customary, and reasonable (UCR) charges:",o:["Are set by law","Are what insurers consider standard fees in a geographic area","Are unlimited","Don't matter"],a:1,e:"UCR = what insurers deem reasonable charges for services in an area. Out-of-network providers may charge more; patient pays difference above UCR."},
+            {q:"The individual mandate under the ACA:",o:["Still has a penalty nationwide","Federal penalty eliminated in 2019, though some states have their own mandates","Requires everyone to buy insurance","Never existed"],a:1,e:"Federal individual mandate penalty eliminated effective 2019. Some states (CA, MA, NJ, others) have their own mandates with penalties."},
+            {q:"Essential health benefits under ACA include:",o:["Only hospital care","10 categories including outpatient, emergency, maternity, mental health, prescription drugs","Only preventive care","Nothing specific"],a:1,e:"ACA requires 10 essential health benefit categories: outpatient, emergency, hospitalization, maternity, mental health, prescriptions, rehabilitation, lab, preventive, pediatric dental/vision."}
+        ];
+        let currentQuestion=0,score=0,wrong=[],streak=0,bestStreak=0;
+        function loadQuestion(){const q=questions[currentQuestion];document.getElementById('current').textContent=currentQuestion+1;document.getElementById('total').textContent=questions.length;document.getElementById('question').textContent=q.q;const optionsHtml=q.o.map((opt,idx)=>`<div class="option" onclick="selectAnswer(${idx})"><div class="option-letter">${String.fromCharCode(65+idx)}</div><div>${opt}</div></div>`).join('');document.getElementById('options').innerHTML=optionsHtml;document.getElementById('explanation').classList.remove('show');document.getElementById('next-btn').style.display='none';document.getElementById('progress').style.width=((currentQuestion)/questions.length)*100+'%';}
+        function selectAnswer(idx){const q=questions[currentQuestion];const options=document.querySelectorAll('.option');options.forEach(opt=>opt.classList.add('disabled'));if(idx===q.a){options[idx].classList.add('correct');score++;streak++;bestStreak=Math.max(bestStreak,streak);document.getElementById('score').textContent=score;document.getElementById('streak').textContent=streak;}else{options[idx].classList.add('wrong');options[q.a].classList.add('correct');wrong.push({...q,chosen:idx});streak=0;document.getElementById('streak').textContent=streak;}document.getElementById('explanation-text').textContent=q.e;document.getElementById('explanation').classList.add('show');document.getElementById('next-btn').style.display='block';}
+        document.getElementById('next-btn').onclick=function(){currentQuestion++;if(currentQuestion<questions.length){loadQuestion();}else{showResults();}};
+        function showResults(){document.getElementById('quiz').style.display='none';document.getElementById('results').style.display='block';const percent=Math.round((score/questions.length)*100);document.getElementById('final-score').textContent=percent+'%';document.getElementById('percent-score').textContent=percent+'%';document.getElementById('correct-count').textContent=`${score}/${questions.length}`;document.getElementById('best-streak').textContent=bestStreak;const title=percent>=70?'🎉 PASSING!':percent>=60?'📚 CLOSE!':'💪 KEEP STUDYING!';document.getElementById('results-title').textContent=title;if(wrong.length>0){const missedHtml=`<div class="missed-questions"><h3 style="margin-bottom:20px;font-size:1.5rem;">Review Missed (${wrong.length})</h3>${wrong.map(w=>`<div class="missed-question"><div style="font-weight:700;margin-bottom:10px;">${w.q}</div><div style="color:#dc2626;margin-bottom:5px;">❌ Your: ${w.o[w.chosen]}</div><div style="color:#059669;margin-bottom:10px;">✅ Correct: ${w.o[w.a]}</div><div style="font-style:italic;color:#4b5563;">${w.e}</div></div>`).join('')}</div>`;document.getElementById('missed-container').innerHTML=missedHtml;}}
+        loadQuestion();
+    </script>
+</body>
+</html>

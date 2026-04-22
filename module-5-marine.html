@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Inland & Ocean Marine | 2-20 Exam Prep</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        header { text-align: center; color: white; margin-bottom: 30px; }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .subtitle { opacity: 0.9; font-size: 1.2rem; }
+        .stats { display: flex; justify-content: space-between; margin-bottom: 20px; color: white; font-size: 0.9rem; }
+        .stat { background: rgba(255,255,255,0.15); padding: 10px 20px; border-radius: 10px; backdrop-filter: blur(10px); }
+        .progress-bar { height: 8px; background: rgba(255,255,255,0.2); border-radius: 10px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.3s; }
+        .card { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .question { font-size: 1.4rem; font-weight: 700; color: #1a202c; margin-bottom: 30px; line-height: 1.6; }
+        .options { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+        .option { padding: 20px; border: 2px solid #e2e8f0; border-radius: 12px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 15px; font-size: 1.05rem; }
+        .option:hover:not(.disabled) { border-color: #4facfe; background: #f7fafc; transform: translateX(5px); }
+        .option-letter { width: 40px; height: 40px; border-radius: 10px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+        .option.correct { border-color: #10b981; background: #d1fae5; }
+        .option.correct .option-letter { background: #10b981; color: white; }
+        .option.wrong { border-color: #ef4444; background: #fee2e2; }
+        .option.wrong .option-letter { background: #ef4444; color: white; }
+        .option.disabled { cursor: default; opacity: 0.6; }
+        .explanation { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 20px; border-radius: 10px; margin-top: 20px; display: none; }
+        .explanation.show { display: block; }
+        .explanation-title { font-weight: 700; color: #1e40af; margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase; }
+        .explanation-text { color: #1e3a8a; line-height: 1.7; }
+        .btn { background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; padding: 16px 40px; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 700; cursor: pointer; width: 100%; margin-top: 20px; transition: transform 0.2s; }
+        .btn:hover { transform: scale(1.02); }
+        .results { text-align: center; }
+        .score-circle { width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; margin: 30px auto; }
+        .results-title { font-size: 2.5rem; font-weight: 900; margin-bottom: 20px; color: #1a202c; }
+        .results-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0; }
+        .results-stat { background: #f7fafc; padding: 20px; border-radius: 12px; }
+        .results-stat-label { font-size: 0.85rem; color: #718096; margin-bottom: 5px; }
+        .results-stat-value { font-size: 2rem; font-weight: 900; color: #1a202c; }
+        .missed-questions { text-align: left; margin-top: 40px; }
+        .missed-question { background: #fef2f2; border-left: 4px solid #ef4444; padding: 20px; border-radius: 10px; margin-bottom: 15px; }
+        .back-link { display: inline-block; color: white; text-decoration: none; margin-bottom: 20px; font-weight: 600; opacity: 0.9; }
+        .back-link:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to All Modules</a>
+        <header>
+            <h1>Module 5: Inland & Ocean Marine</h1>
+            <p class="subtitle">Property in Transit & Specialized Coverage</p>
+        </header>
+        <div id="quiz">
+            <div class="stats">
+                <div class="stat">Question: <strong id="current">1</strong> / <strong id="total">30</strong></div>
+                <div class="stat">Correct: <strong id="score">0</strong></div>
+                <div class="stat">Streak: <strong id="streak">0</strong></div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+            <div class="card">
+                <div class="question" id="question"></div>
+                <div class="options" id="options"></div>
+                <div class="explanation" id="explanation">
+                    <div class="explanation-title">✓ Explanation</div>
+                    <div class="explanation-text" id="explanation-text"></div>
+                </div>
+                <button class="btn" id="next-btn" style="display:none;">Next Question →</button>
+            </div>
+        </div>
+        <div id="results" style="display:none;">
+            <div class="card results">
+                <div class="results-title" id="results-title"></div>
+                <div class="score-circle" id="final-score"></div>
+                <div class="results-stats">
+                    <div class="results-stat"><div class="results-stat-label">Your Score</div><div class="results-stat-value" id="percent-score"></div></div>
+                    <div class="results-stat"><div class="results-stat-label">Correct</div><div class="results-stat-value" id="correct-count"></div></div>
+                    <div class="results-stat"><div class="results-stat-label">Best Streak</div><div class="results-stat-value" id="best-streak"></div></div>
+                </div>
+                <div id="missed-container"></div>
+                <button class="btn" onclick="location.reload()">Retake Module</button>
+                <button class="btn" onclick="location.href='index.html'" style="background: linear-gradient(135deg, #10b981, #059669); margin-top: 10px;">Back to All Modules</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const questions = [
+            {q:"Inland marine insurance originally covered:",o:["Ocean vessels only","Goods transported over land and navigable waterways","Buildings only","Aircraft"],a:1,e:"Inland marine evolved from ocean marine to cover goods in transit over land, rivers, and lakes, plus property that moves or is in transit."},
+            {q:"Which is typically covered by inland marine?",o:["Fixed building structures","Property in transit, mobile equipment, instrumentalities of transportation","Only boats","Liability only"],a:1,e:"Inland marine covers: property in transit, mobile equipment (contractor tools), bridges/tunnels, fine arts, valuable papers, jewelry, floaters."},
+            {q:"A bailee is:",o:["An insurance agent","Someone who temporarily holds another's property (dry cleaner, jeweler, repair shop)","Property owner","Insurer"],a:1,e:"Bailee = temporary custodian of others' property. Bailees' customer insurance covers damage to customers' property in the bailee's care."},
+            {q:"Bailees' customer insurance covers:",o:["The bailee's property","Customers' property in the bailee's care, custody, or control","Employees","Liability only"],a:1,e:"Protects bailees (dry cleaners, repair shops, jewelers) for damage to customers' property while in their possession. Covers direct damage, not liability."},
+            {q:"Motor truck cargo coverage protects:",o:["The truck itself","Goods being transported by the trucker","Only the driver","Buildings"],a:1,e:"Motor truck cargo covers goods the trucker is transporting for others, protecting the carrier's liability for cargo damage or loss during transit."},
+            {q:"Contractors equipment floater covers:",o:["Buildings under construction","Mobile construction equipment (bulldozers, cranes, tools)","Completed projects","Liability"],a:1,e:"Covers contractors' mobile equipment and tools on an open-perils basis wherever located, whether on job sites or in transit."},
+            {q:"A personal articles floater (PAF) provides:",o:["Standard homeowners coverage","Open-perils coverage for scheduled valuable items like jewelry, furs, fine arts","Liability only","Building coverage"],a:1,e:"PAF schedules specific valuable items with agreed values, providing broad open-perils coverage worldwide. Common for jewelry, furs, cameras, fine arts, collectibles."},
+            {q:"The difference between scheduled and blanket coverage in inland marine:",o:["No difference","Scheduled lists specific items with values; blanket covers a class of property up to a limit","Scheduled is cheaper","Blanket is better always"],a:1,e:"Scheduled = itemized list with specific values (jewelry appraisal). Blanket = category coverage up to limit (all camera equipment up to $10k). Scheduled provides agreed value."},
+            {q:"Installation floater covers:",o:["Installed equipment only","Property being installed until installation complete and accepted","Vehicles","Buildings"],a:1,e:"Covers materials, equipment, and supplies while being delivered to site and during installation, ending when installation accepted. Common for HVAC, elevators, machinery."},
+            {q:"Accounts receivable coverage protects against:",o:["Bad debts","Inability to collect receivables due to loss of records from covered peril","Bankruptcy","Employee theft"],a:1,e:"Covers inability to collect due to loss/damage to accounts receivable records (fire, theft). NOT bad debts or customer non-payment."},
+            {q:"Valuable papers and records coverage:",o:["Covers all documents","Covers cost to research and reconstruct valuable business records","Has no limit","Covers the paper only"],a:1,e:"Covers cost to reconstruct important business documents (blueprints, records, manuscripts). Covers reconstruction cost, not intrinsic value."},
+            {q:"Signs coverage (under inland marine) covers:",o:["Only neon signs","Damage to attached and detached business signs","Nothing","Liability only"],a:1,e:"Covers business signs (attached, detached, neon, non-neon) against damage. May be covered under commercial property or separate inland marine."},
+            {q:"A trip transit policy covers:",o:["Permanent locations","Single shipment from point A to point B","Employees","Buildings"],a:1,e:"Trip transit = one-time coverage for specific shipment. Annual transit policies cover all shipments throughout year."},
+            {q:"Difference in conditions (DIC) insurance:",o:["Is primary coverage","Fills gaps in primary property policies, covering excluded perils like flood/earthquake","Replaces all coverage","Covers liability"],a:1,e:"DIC is excess coverage filling gaps in primary policies. Typically covers flood, earthquake, other excluded perils. Common for commercial property."},
+            {q:"Jewelers block coverage is for:",o:["Individual consumers","Jewelers' stock, customer property, and property in transit","Only diamonds","Buildings"],a:1,e:"Protects jewelers for their inventory, customer goods, property in transit, and property at shows. Specialized inland marine coverage for jewelry businesses."},
+            {q:"A musical instruments floater covers:",o:["Only pianos","Musical instruments on open-perils basis wherever located","Buildings","Liability"],a:1,e:"Covers musicians' and collectors' instruments worldwide on open-perils basis. Includes in use, storage, and transit."},
+            {q:"Electronic data processing (EDP) equipment coverage:",o:["Covers only hardware","Covers computers, peripherals, and often media/data","Doesn't exist","Covers buildings"],a:1,e:"Covers computer equipment, peripherals, often includes media, data reconstruction, extra expense. May be separate or part of equipment floater."},
+            {q:"Fine arts coverage typically provides:",o:["Standard coverage only","Agreed value, open-perils coverage for art, antiques, collectibles","No coverage","Liability only"],a:1,e:"Covers fine arts, antiques, collectibles on agreed-value basis with broad open-perils coverage. Important for museums, galleries, collectors."},
+            {q:"Theatrical property floater covers:",o:["Only movie theaters","Costumes, sets, props, equipment used in theatrical productions","Buildings","Audiences"],a:1,e:"Covers property used in theater productions: costumes, sets, props, lighting, sound equipment. Mobile coverage wherever productions travel."},
+            {q:"A camera and musical instruments dealer's form covers:",o:["Individual owners","Dealers' inventory and customer goods","Only cameras","Buildings"],a:1,e:"Protects dealers who sell cameras and musical instruments for their stock, customer property, and goods in transit."},
+            {q:"Ocean marine insurance covers:",o:["Only ocean vessels","Vessels, cargo, and liability on oceans and navigable waterways","Inland property","Buildings"],a:1,e:"Ocean marine covers ocean-going vessels (hull), cargo in transit overseas, and maritime liability. Distinct from inland marine."},
+            {q:"Hull coverage in ocean marine insures:",o:["Cargo","The ship/vessel itself","Crew","Buildings"],a:1,e:"Hull coverage = physical damage to the vessel. Similar to comprehensive/collision for the ship itself."},
+            {q:"Cargo coverage in ocean marine insures:",o:["The vessel","Goods being shipped overseas","Crew","Ports"],a:1,e:"Protects shippers/owners of goods for loss/damage to cargo during ocean transit. Essential for international shipping."},
+            {q:"Protection and indemnity (P&I) coverage provides:",o:["Hull coverage","Maritime liability coverage for vessel owners","Cargo coverage","Building coverage"],a:1,e:"P&I = maritime liability: injury to crew/passengers, damage to docks/piers, collision liability, pollution, wreck removal. Third-party liability coverage."},
+            {q:"General average in ocean marine means:",o:["Average losses","Voluntary sacrifice of part of ship or cargo to save the whole; costs shared proportionally","Total loss","No loss"],a:1,e:"General average = intentional sacrifice (throwing cargo overboard) to save vessel from total loss. All parties share loss proportionally. Ancient maritime principle."},
+            {q:"Free of particular average (FPA) in ocean marine:",o:["Covers all losses","Covers total loss only, not partial damage","Covers partial damage","No coverage"],a:1,e:"FPA = limited coverage, only total losses. Doesn't cover partial damage. Opposite of 'with average' (WA) which covers partial losses."},
+            {q:"Sue and labor clause in ocean marine:",o:["Prohibits action","Requires insured to take reasonable steps to minimize loss; insurer reimburses","Increases premium","Denies claims"],a:1,e:"Requires insured to protect property and minimize loss. Insurer reimburses reasonable expenses for preservation/recovery beyond policy limits."},
+            {q:"Warehouse-to-warehouse coverage:",o:["Covers only warehouses","Covers cargo from shipper's warehouse to receiver's warehouse, including transit","Has no transit coverage","Covers buildings only"],a:1,e:"Marine cargo coverage from point of origin to final destination, including loading, transit, and unloading. Broadest cargo coverage."},
+            {q:"Inchmaree clause in ocean marine covers:",o:["Only sinking","Damage from latent defects, errors in navigation, boiler explosions (perils not covered by basic hull)","Cargo only","Nothing"],a:1,e:"Extends hull coverage to include machinery breakage, latent defects, negligence of master/crew, and other perils excluded from basic named-perils hull coverage."},
+            {q:"The difference between inland and ocean marine:",o:["No difference","Inland covers land/inland waterway transit; ocean covers ocean vessels and overseas cargo","Inland is cheaper","Ocean doesn't exist"],a:1,e:"Inland marine = land transportation, mobile property, domestically-focused. Ocean marine = ocean vessels, overseas cargo, maritime operations. Both evolved from original marine insurance."}
+        ];
+        let currentQuestion=0,score=0,wrong=[],streak=0,bestStreak=0;
+        function loadQuestion(){const q=questions[currentQuestion];document.getElementById('current').textContent=currentQuestion+1;document.getElementById('total').textContent=questions.length;document.getElementById('question').textContent=q.q;const optionsHtml=q.o.map((opt,idx)=>`<div class="option" onclick="selectAnswer(${idx})"><div class="option-letter">${String.fromCharCode(65+idx)}</div><div>${opt}</div></div>`).join('');document.getElementById('options').innerHTML=optionsHtml;document.getElementById('explanation').classList.remove('show');document.getElementById('next-btn').style.display='none';document.getElementById('progress').style.width=((currentQuestion)/questions.length)*100+'%';}
+        function selectAnswer(idx){const q=questions[currentQuestion];const options=document.querySelectorAll('.option');options.forEach(opt=>opt.classList.add('disabled'));if(idx===q.a){options[idx].classList.add('correct');score++;streak++;bestStreak=Math.max(bestStreak,streak);document.getElementById('score').textContent=score;document.getElementById('streak').textContent=streak;}else{options[idx].classList.add('wrong');options[q.a].classList.add('correct');wrong.push({...q,chosen:idx});streak=0;document.getElementById('streak').textContent=streak;}document.getElementById('explanation-text').textContent=q.e;document.getElementById('explanation').classList.add('show');document.getElementById('next-btn').style.display='block';}
+        document.getElementById('next-btn').onclick=function(){currentQuestion++;if(currentQuestion<questions.length){loadQuestion();}else{showResults();}};
+        function showResults(){document.getElementById('quiz').style.display='none';document.getElementById('results').style.display='block';const percent=Math.round((score/questions.length)*100);document.getElementById('final-score').textContent=percent+'%';document.getElementById('percent-score').textContent=percent+'%';document.getElementById('correct-count').textContent=`${score}/${questions.length}`;document.getElementById('best-streak').textContent=bestStreak;const title=percent>=70?'🎉 PASSING!':percent>=60?'📚 CLOSE!':'💪 KEEP STUDYING!';document.getElementById('results-title').textContent=title;if(wrong.length>0){const missedHtml=`<div class="missed-questions"><h3 style="margin-bottom:20px;font-size:1.5rem;">Review Missed (${wrong.length})</h3>${wrong.map(w=>`<div class="missed-question"><div style="font-weight:700;margin-bottom:10px;">${w.q}</div><div style="color:#dc2626;margin-bottom:5px;">❌ Your: ${w.o[w.chosen]}</div><div style="color:#059669;margin-bottom:10px;">✅ Correct: ${w.o[w.a]}</div><div style="font-style:italic;color:#4b5563;">${w.e}</div></div>`).join('')}</div>`;document.getElementById('missed-container').innerHTML=missedHtml;}}
+        loadQuestion();
+    </script>
+</body>
+</html>
