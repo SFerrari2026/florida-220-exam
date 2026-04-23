@@ -6,250 +6,59 @@
     <title>Module 8: Florida Law & Regulations | 2-20 Exam Prep</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); min-height: 100vh; padding: 20px; }
         .container { max-width: 900px; margin: 0 auto; }
-        header {
-            text-align: center;
-            color: white;
-            margin-bottom: 30px;
-        }
+        header { text-align: center; color: white; margin-bottom: 30px; }
         h1 { font-size: 2.5rem; margin-bottom: 10px; }
         .subtitle { opacity: 0.9; font-size: 1.2rem; }
-        .stats {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
-            color: white;
-            font-size: 0.9rem;
-        }
-        .stat {
-            background: rgba(255,255,255,0.15);
-            padding: 10px 20px;
-            border-radius: 10px;
-            backdrop-filter: blur(10px);
-        }
-        .progress-bar {
-            height: 8px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 10px;
-            margin-bottom: 30px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #10b981, #34d399);
-            transition: width 0.3s;
-        }
-        .card {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-        .question {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #1a202c;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-        .option {
-            padding: 20px;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            font-size: 1.05rem;
-        }
-        .option:hover:not(.disabled) {
-            border-color: #667eea;
-            background: #f7fafc;
-            transform: translateX(5px);
-        }
-        .option-letter {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background: #e2e8f0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-        .option.correct {
-            border-color: #10b981;
-            background: #d1fae5;
-        }
-        .option.correct .option-letter {
-            background: #10b981;
-            color: white;
-        }
-        .option.wrong {
-            border-color: #ef4444;
-            background: #fee2e2;
-        }
-        .option.wrong .option-letter {
-            background: #ef4444;
-            color: white;
-        }
-        .option.disabled {
-            cursor: default;
-            opacity: 0.6;
-        }
-        .explanation {
-            background: #eff6ff;
-            border-left: 4px solid #3b82f6;
-            padding: 20px;
-            border-radius: 10px;
-            margin-top: 20px;
-            display: none;
-        }
+        .stats { display: flex; justify-content: space-between; margin-bottom: 20px; color: white; font-size: 0.9rem; }
+        .stat { background: rgba(255,255,255,0.15); padding: 10px 20px; border-radius: 10px; backdrop-filter: blur(10px); }
+        .progress-bar { height: 8px; background: rgba(255,255,255,0.2); border-radius: 10px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.3s; }
+        .card { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .question { font-size: 1.4rem; font-weight: 700; color: #1a202c; margin-bottom: 30px; line-height: 1.6; }
+        .options { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+        .option { padding: 20px; border: 2px solid #e2e8f0; border-radius: 12px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 15px; font-size: 1.05rem; }
+        .option:hover:not(.disabled) { border-color: #f5576c; background: #f7fafc; transform: translateX(5px); }
+        .option-letter { width: 40px; height: 40px; border-radius: 10px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+        .option.correct { border-color: #10b981; background: #d1fae5; }
+        .option.correct .option-letter { background: #10b981; color: white; }
+        .option.wrong { border-color: #ef4444; background: #fee2e2; }
+        .option.wrong .option-letter { background: #ef4444; color: white; }
+        .option.disabled { cursor: default; opacity: 0.6; }
+        .explanation { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 20px; border-radius: 10px; margin-top: 20px; display: none; }
         .explanation.show { display: block; }
-        .explanation-title {
-            font-weight: 700;
-            color: #1e40af;
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .explanation-text {
-            color: #1e3a8a;
-            line-height: 1.7;
-        }
-        .btn {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 16px 40px;
-            border: none;
-            border-radius: 12px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 20px;
-            transition: transform 0.2s;
-        }
-        .btn:hover {
-            transform: scale(1.02);
-        }
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        .results {
-            text-align: center;
-        }
-        .score-circle {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            font-weight: 900;
-            margin: 30px auto;
-        }
-        .results-title {
-            font-size: 2.5rem;
-            font-weight: 900;
-            margin-bottom: 20px;
-            color: #1a202c;
-        }
-        .results-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin: 30px 0;
-        }
-        .results-stat {
-            background: #f7fafc;
-            padding: 20px;
-            border-radius: 12px;
-        }
-        .results-stat-label {
-            font-size: 0.85rem;
-            color: #718096;
-            margin-bottom: 5px;
-        }
-        .results-stat-value {
-            font-size: 2rem;
-            font-weight: 900;
-            color: #1a202c;
-        }
-        .missed-questions {
-            text-align: left;
-            margin-top: 40px;
-        }
-        .missed-question {
-            background: #fef2f2;
-            border-left: 4px solid #ef4444;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-        }
-        .back-link {
-            display: inline-block;
-            color: white;
-            text-decoration: none;
-            margin-bottom: 20px;
-            font-weight: 600;
-            opacity: 0.9;
-        }
+        .explanation-title { font-weight: 700; color: #1e40af; margin-bottom: 10px; font-size: 0.9rem; text-transform: uppercase; }
+        .explanation-text { color: #1e3a8a; line-height: 1.7; }
+        .btn { background: linear-gradient(135deg, #f093fb, #f5576c); color: white; padding: 16px 40px; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 700; cursor: pointer; width: 100%; margin-top: 20px; transition: transform 0.2s; }
+        .btn:hover { transform: scale(1.02); }
+        .results { text-align: center; }
+        .score-circle { width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, #f093fb, #f5576c); color: white; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 900; margin: 30px auto; }
+        .results-title { font-size: 2.5rem; font-weight: 900; margin-bottom: 20px; color: #1a202c; }
+        .results-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0; }
+        .results-stat { background: #f7fafc; padding: 20px; border-radius: 12px; }
+        .results-stat-label { font-size: 0.85rem; color: #718096; margin-bottom: 5px; }
+        .results-stat-value { font-size: 2rem; font-weight: 900; color: #1a202c; }
+        .missed-questions { text-align: left; margin-top: 40px; }
+        .missed-question { background: #fef2f2; border-left: 4px solid #ef4444; padding: 20px; border-radius: 10px; margin-bottom: 15px; }
+        .back-link { display: inline-block; color: white; text-decoration: none; margin-bottom: 20px; font-weight: 600; opacity: 0.9; }
         .back-link:hover { opacity: 1; }
-        .warning {
-            background: #fef3c7;
-            border: 2px solid #f59e0b;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            font-weight: 600;
-            color: #92400e;
-        }
     </style>
 </head>
 <body>
     <div class="container">
         <a href="index.html" class="back-link">← Back to All Modules</a>
-        
         <header>
             <h1>Module 8: Florida Law & Regulations</h1>
-            <p class="subtitle">⚠️ MOST CRITICAL SECTION - Where most candidates fail!</p>
+            <p class="subtitle">⚠️ CRITICAL - Most Fail Here! 85 Questions</p>
         </header>
-
-        <div class="warning">
-            ⚠️ This module covers Florida-specific statutes, requirements, and regulations. Master this section and you're 90% of the way to passing!
-        </div>
-
         <div id="quiz">
             <div class="stats">
                 <div class="stat">Question: <strong id="current">1</strong> / <strong id="total">85</strong></div>
                 <div class="stat">Correct: <strong id="score">0</strong></div>
                 <div class="stat">Streak: <strong id="streak">0</strong></div>
             </div>
-            
-            <div class="progress-bar">
-                <div class="progress-fill" id="progress"></div>
-            </div>
-
+            <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
             <div class="card">
                 <div class="question" id="question"></div>
                 <div class="options" id="options"></div>
@@ -260,170 +69,116 @@
                 <button class="btn" id="next-btn" style="display:none;">Next Question →</button>
             </div>
         </div>
-
         <div id="results" style="display:none;">
             <div class="card results">
                 <div class="results-title" id="results-title"></div>
                 <div class="score-circle" id="final-score"></div>
-                
                 <div class="results-stats">
-                    <div class="results-stat">
-                        <div class="results-stat-label">Your Score</div>
-                        <div class="results-stat-value" id="percent-score"></div>
-                    </div>
-                    <div class="results-stat">
-                        <div class="results-stat-label">Correct</div>
-                        <div class="results-stat-value" id="correct-count"></div>
-                    </div>
-                    <div class="results-stat">
-                        <div class="results-stat-label">Best Streak</div>
-                        <div class="results-stat-value" id="best-streak"></div>
-                    </div>
+                    <div class="results-stat"><div class="results-stat-label">Your Score</div><div class="results-stat-value" id="percent-score"></div></div>
+                    <div class="results-stat"><div class="results-stat-label">Correct</div><div class="results-stat-value" id="correct-count"></div></div>
+                    <div class="results-stat"><div class="results-stat-label">Best Streak</div><div class="results-stat-value" id="best-streak"></div></div>
                 </div>
-
                 <div id="missed-container"></div>
-
                 <button class="btn" onclick="location.reload()">Retake Module</button>
                 <button class="btn" onclick="location.href='index.html'" style="background: linear-gradient(135deg, #10b981, #059669); margin-top: 10px;">Back to All Modules</button>
             </div>
         </div>
     </div>
-
     <script>
         const questions = [
-            // All 85 Florida Law questions here
-            {q:"Who is the chief insurance regulatory official in Florida?",o:["Governor","Attorney General","Commissioner of the Office of Insurance Regulation","Chief Financial Officer"],a:2,e:"The Commissioner of the Florida Office of Insurance Regulation (OIR) is the chief insurance regulator. The CFO heads the Department of Financial Services (DFS), which regulates agents."},
-            {q:"The Florida Department of Financial Services (DFS) is headed by the:",o:["Governor","Attorney General","Chief Financial Officer (CFO)","Insurance Commissioner"],a:2,e:"The CFO, an elected cabinet member, leads the DFS. The Division of Agent & Agency Services (within DFS) regulates agent licensing. OIR (separate) regulates insurers."},
-            {q:"A Florida 2-20 General Lines Agent is authorized to transact:",o:["Life insurance only","Health insurance only","Property, casualty, surety, health, and marine insurance","Only commercial property"],a:2,e:"The 2-20 license covers property, casualty, surety, health, and marine. It does NOT include life insurance (requires 2-14 or 2-15 license)."},
-            {q:"To obtain a Florida 2-20 license, an applicant must complete:",o:["100 hours prelicensing","200 hours prelicensing","No prelicensing course","50 hours prelicensing"],a:1,e:"Florida requires a 200-hour prelicensing course for the 2-20 General Lines license, covering all product lines. Must also pass the state exam (70%)."},
-            {q:"The passing score for the Florida 2-20 exam is:",o:["60%","65%","70%","75%"],a:2,e:"70% is required to pass. The exam has 165 questions (160 scored + 5 pretest). You need 112 correct answers out of 160."},
-            {q:"Florida insurance licensees must complete how many hours of continuing education every two years?",o:["10 hours","20 hours","24 hours","40 hours"],a:2,e:"24 hours of CE every 2 years, which must include a 5-hour law & ethics update course specific to the license type."},
-            {q:"The 24-hour CE requirement must include:",o:["All general courses","A 5-hour Florida law and ethics update course","Only ethics courses","No specific requirements"],a:1,e:"Of the 24 hours, 5 must be a Florida-specific law and ethics update course for your license type. The remaining 19 hours can be general approved courses."},
-            {q:"An agent must notify the Florida DFS of a change of address within:",o:["10 days","15 days","30 days","60 days"],a:2,e:"Florida licensees must notify DFS in writing within 30 days of any change of legal name, address, or employment."},
-            {q:"A Florida insurance license that has been inactive for 48 months or more generally:",o:["Renews automatically","Requires retaking the prelicensing course and exam","Can be reactivated by paying a fee only","Remains valid indefinitely"],a:1,e:"If inactive/suspended for 48+ months, the applicant must requalify—retaking the 200-hour course and passing the exam again."},
-            {q:"An appointment is:",o:["The same as a license","Authorization from an insurer for an agent to represent them","Not required in Florida","Only needed for life insurance"],a:1,e:"Appointment is separate from licensing. An agent must be appointed by each insurer they represent. License ≠ appointment."},
-            {q:"A Florida agent may accept applications only for insurers:",o:["The agent has heard of","Licensed in any state","The agent is appointed to represent","Offering the lowest premium"],a:2,e:"Agents may ONLY solicit/accept applications for insurers they are appointed with. Selling for non-appointed insurers is a violation."},
-            {q:"Twisting is defined as:",o:["Sharing commissions with unlicensed persons","Misrepresenting a policy to induce replacement to the insured's detriment","Refusing to pay valid claims","Discriminating against applicants"],a:1,e:"Twisting = inducing policy replacement through misrepresentation or incomplete comparison, harming the insured. Churning = similar but within the same insurer."},
-            {q:"Rebating occurs when an agent:",o:["Returns unearned premium","Offers part of the commission or other inducement to buy insurance not specified in the policy","Lowers a rate","Processes a refund"],a:1,e:"Rebating = offering something of value (cash, gifts beyond permitted limits, services) as an inducement to purchase insurance. Prohibited unfair trade practice."},
-            {q:"In Florida, an agent may give a prospect:",o:["Cash back from commission","Any gift of any value","Gifts of merchandise not exceeding $25 in value per person per year","No gifts whatsoever"],a:2,e:"Florida allows gifts of merchandise (not cash) not exceeding $25 per person per year. Anything more is rebating."},
-            {q:"Premiums collected by an agent are considered:",o:["The agent's personal funds","Trust/fiduciary funds that must be properly accounted for","Commission income immediately","Loans to the agent"],a:1,e:"Premiums are FIDUCIARY funds held in trust. Commingling with personal funds or using for personal purposes = serious violation, possible license revocation and criminal charges."},
-            {q:"When replacing an existing policy, a Florida agent must:",o:["Say nothing","Provide a Notice of Replacement to the applicant and list all existing policies","Only get a signature","Recommend replacement always"],a:1,e:"Replacement regulations require: Notice of Replacement form, listing all existing policies, comparative information, signatures. Protects consumers from unsuitable replacements."},
-            {q:"The 'free look' period for most Florida life insurance policies is:",o:["5 days","10 days","14 days","30 days"],a:1,e:"Florida requires a 10-day free look for life policies (14 days for policies sold to seniors age 65+). Full premium refund if returned within free look."},
-            {q:"To cancel a Florida property insurance policy for nonpayment of premium, the insurer must give:",o:["No notice","5 days notice","10 days notice","45 days notice"],a:2,e:"Nonpayment cancellation = minimum 10 days written notice. For other reasons (material misrepresentation, increased hazard) = different timeframes."},
-            {q:"To nonrenew a Florida property insurance policy, the insurer must give:",o:["10 days notice","30 days notice","45 days notice (100 days for Citizens)","60 days notice"],a:2,e:"Nonrenewal notice = minimum 45 days for standard policies, 100 days for Citizens Property Insurance policies. Must state reason."},
-            {q:"Citizens Property Insurance Corporation is:",o:["A private insurer","Florida's not-for-profit insurer of last resort","A federal program","An agent licensing authority"],a:1,e:"Citizens is Florida's state-created, not-for-profit insurer of last resort for property owners unable to obtain coverage in the private market."},
-            {q:"The Florida Hurricane Catastrophe Fund (FHCF) was created to:",o:["Pay homeowners directly","Provide reinsurance to insurers for hurricane losses","Replace NFIP","Regulate construction"],a:1,e:"The FHCF (Cat Fund) is a state-run reinsurance program reimbursing insurers for a portion of catastrophic hurricane losses, helping stabilize the market."},
-            {q:"Hurricane deductibles in Florida are typically:",o:["Flat dollar amounts","Percentages of Coverage A (2%, 5%, or 10%)","Always $500","Waived for coastal properties"],a:1,e:"Florida hurricane deductibles are percentage-based: 2%, 5%, or 10% of Coverage A (dwelling limit). Applied once per calendar year per named storm."},
-            {q:"A homeowner has a dwelling insured for $400,000 with a 5% hurricane deductible. The deductible amount for a hurricane loss is:",o:["$5,000","$20,000","$40,000","$50,000"],a:1,e:"5% × $400,000 = $20,000 hurricane deductible. The insured pays this amount; the insurer pays losses above it."},
-            {q:"In Florida, sinkhole loss coverage:",o:["Is automatically included always","Must be offered by insurers but can be rejected in writing by the insured","Is prohibited","Is only for commercial property"],a:1,e:"Florida insurers must OFFER sinkhole loss coverage, but insureds may reject it in writing. Catastrophic ground cover collapse is mandatory."},
-            {q:"The waiting period for most new NFIP flood insurance policies is:",o:["24 hours","10 days","30 days","60 days"],a:2,e:"NFIP has a 30-day waiting period before coverage begins. Exceptions: loan closings, map changes. Plan ahead—can't buy flood insurance as a hurricane approaches."},
-            {q:"A domestic insurer in Florida is one that is:",o:["From another country","Formed/incorporated under Florida law","From another U.S. state","Not licensed"],a:1,e:"Domestic = incorporated/formed under the laws of THIS state (Florida). Foreign = another U.S. state. Alien = another country."},
-            {q:"A foreign insurer in Florida is one that is:",o:["From another country","From another U.S. state","Formed under Florida law","Unlicensed"],a:1,e:"Foreign insurer = incorporated in another U.S. state but authorized (admitted) to do business in Florida."},
-            {q:"An alien insurer is one that is:",o:["From another U.S. state","From another country","Formed in Florida","Not real"],a:1,e:"Alien insurer = formed/domiciled in another COUNTRY (outside the U.S.) but may be authorized to operate in Florida."},
-            {q:"A surplus lines insurer is:",o:["Fully admitted","Not authorized/licensed in Florida but may cover risks through licensed surplus lines agents when admitted market unavailable","Always domestic","Illegal"],a:1,e:"Surplus lines (nonadmitted/unauthorized) insurers don't have FL licenses but can cover hard-to-place risks through licensed surplus lines agents when admitted market is unavailable."},
-            {q:"Florida law requires insurers writing property insurance to offer full glass coverage (windshield replacement):",o:["With a deductible","With no deductible","Only for new cars","Only for commercial vehicles"],a:1,e:"Florida Statute 627.7288 requires insurers to offer comprehensive glass coverage with NO deductible for windshield repair/replacement. Insured may reject."},
-            {q:"After receiving proper proof of loss, an insurer must pay, deny, or otherwise settle a property claim within:",o:["30 days","60 days","90 days","6 months"],a:2,e:"Florida gives insurers 90 days after receiving proper proof of loss to pay or deny property claims. Delays beyond this accrue statutory interest."},
-            {q:"Public adjusters in Florida may charge:",o:["Any fee","Fees subject to statutory caps (20% generally, 10% for hurricanes declared state of emergency)","Nothing","Hourly only"],a:1,e:"Florida caps public adjuster fees: 20% of claim recovery generally, 10% for reopened claims, 10% for state of emergency (hurricane) claims in first year."},
-            {q:"Sliding in insurance sales means:",o:["Offering discounts","Including coverage not requested and charging for it without the insured's knowledge","Lowering premiums","Transferring policies"],a:1,e:"Sliding = adding unwanted coverage and charging for it without clear disclosure/consent. Example: Adding roadside assistance without asking. Prohibited."},
-            {q:"Insurance fraud in Florida includes:",o:["Honest mistakes","Knowingly presenting false information in connection with a claim or application","Legitimate claims","Proper disclosure"],a:1,e:"Insurance fraud = knowingly and with intent to deceive making false statements, concealing information, or presenting fraudulent claims. Criminal offense."},
-            {q:"Penalties for insurance fraud in Florida include:",o:["Warning only","Fines, imprisonment, license revocation, and restitution","Nothing serious","Probation always"],a:1,e:"Insurance fraud penalties: felony charges, imprisonment (up to 30 years for severe cases), fines, license revocation, restitution, probation."}
-            // Additional questions would continue here to reach 85 total
-            // Truncated for brevity - the actual file would have all 85 questions
+            {q:"To obtain a Florida 2-20 license, an applicant must:",o:["Be 21 years old","Be 18 years old, complete pre-licensing education, pass state exam, submit fingerprints","Only pass exam","Have 5 years experience"],a:1,e:"Requirements: 18+ years old, complete required pre-licensing education (40 hours for 2-20), pass state exam with 70%+, submit fingerprints for background check, apply within 2 years of exam."},
+            {q:"The Florida 2-20 pre-licensing education requirement is:",o:["20 hours","40 hours","60 hours","No requirement"],a:1,e:"40 hours of approved pre-licensing education required for 2-20 General Lines license. Must be completed through approved provider."},
+            {q:"The passing score for the Florida 2-20 exam is:",o:["60%","65%","70%","80%"],a:2,e:"70% is the passing score. Exam has 165 questions (160 scored + 5 pretest). Must correctly answer 112+ out of 160 scored questions."},
+            {q:"After passing the exam, an applicant must apply for licensure within:",o:["30 days","90 days","2 years","No time limit"],a:2,e:"Must apply within 2 years of passing exam. After 2 years, exam expires and must be retaken."},
+            {q:"A Florida 2-20 license must be renewed every:",o:["1 year","2 years","3 years","4 years"],a:1,e:"Licenses renew every 2 years (biennially) on agent's birth month. Must complete continuing education and pay renewal fee."},
+            {q:"Continuing education (CE) requirement for 2-20 license renewal is:",o:["20 hours total","24 hours total (including 5 hours ethics and 3 hours Florida law updates)","30 hours total","No CE required"],a:1,e:"24 hours CE every 2 years: 5 hours ethics, 3 hours law updates, 16 hours elective. Due by end of birth month."},
+            {q:"How many hours of ethics are required for Florida CE?",o:["2 hours","3 hours","5 hours","No ethics required"],a:2,e:"5 hours of ethics required every 2-year renewal period. Cannot be waived. Must be completed through approved courses."},
+            {q:"Florida law updates CE requirement is:",o:["2 hours","3 hours","5 hours","Not required"],a:1,e:"3 hours of law and rule updates required each renewal period. Covers recent changes to Florida statutes and regulations."},
+            {q:"If an agent fails to complete CE by renewal deadline:",o:["License automatically renews","License becomes inactive/null and void","30-day grace period given","Can renew anytime"],a:1,e:"License becomes inactive (null and void) if CE not completed by end of birth month. Must complete deficient CE and pay late fee to reactivate."},
+            {q:"An inactive Florida insurance license can be reactivated within:",o:["30 days","6 months","48 months (4 years)","Never"],a:2,e:"Inactive licenses can be reactivated within 48 months by completing deficient CE, paying late fees, and meeting current requirements. After 48 months, must start over."},
+            {q:"Nonresident agents must:",o:["Take Florida exam","Maintain active license in home state and apply for Florida nonresident license","Live in Florida part-time","Pay double fees"],a:1,e:"Nonresident reciprocity: Must maintain active resident license in home state, home state must offer reciprocity to Florida, apply for Florida nonresident license (no exam if home state has reciprocity)."},
+            {q:"A Florida agent who moves to another state:",o:["Automatically loses Florida license","Can maintain Florida license as nonresident if complying with new state's requirements","Must immediately surrender license","Has no options"],a:1,e:"Agent moving out of state can maintain Florida license as nonresident by obtaining resident license in new state and meeting all requirements. Must notify OIR of address change within 30 days."},
+            {q:"Agents must notify the Department of Financial Services of address changes within:",o:["10 days","30 days","60 days","90 days"],a:1,e:"Must notify OIR/DFS of any address change within 30 days. Legal name changes also require 30-day notification."},
+            {q:"An insurance agent's appointment with an insurer:",o:["Is automatic","Must be submitted by the insurer within 30 days of agent's first insurance transaction for that company","Lasts forever","Isn't required"],a:1,e:"Insurers must appoint agents within 30 days of first transaction. Appointment allows agent to represent that specific company. Terminates if agent/insurer relationship ends."},
+            {q:"When an insurer terminates an agent for cause, they must:",o:["Do nothing","Report termination to OIR and notify agent in writing within 30 days","Wait 90 days","Only notify agent"],a:1,e:"Termination for cause: Insurer must notify OIR and agent in writing within 30 days, stating reasons. Agent can respond. Serious violations trigger OIR investigation."},
+            {q:"Rebating in Florida is:",o:["Legal and encouraged","Prohibited - giving value not specified in policy as inducement","Legal if disclosed","Required"],a:1,e:"Rebating is illegal: offering anything of value not specified in policy as inducement to purchase. Includes cash, gifts, premium discounts, services. Exceptions: discounts filed and approved in rates."},
+            {q:"Twisting is:",o:["Legal sales practice","Misrepresenting policy terms to induce insured to drop existing coverage for new policy","Required disclosure","Standard practice"],a:1,e:"Twisting is prohibited: misrepresenting/incomplete comparison of policies to induce replacing existing coverage. Must provide fair comparison showing advantages AND disadvantages of replacement."},
+            {q:"Churning is:",o:["Legal practice","Replacing insurance for purpose of earning commissions when not in client's best interest","Standard industry practice","Encouraged"],a:1,e:"Churning (illegal): Excessive replacement of policies primarily to generate commissions, not to benefit client. Pattern of unnecessary replacements violates fiduciary duty."},
+            {q:"Unfair discrimination means:",o:["Any rate differences","Treating individuals differently without reasonable/actuarial justification","Using age in rates","Declining high risks"],a:1,e:"Unfair discrimination: Different treatment of similar risks without actuarial or reasonable basis. Legitimate risk factors (age, driving record, claims history) are permitted."},
+            {q:"When replacing insurance, Florida requires:",o:["Nothing special","Notice to existing insurer, signed replacement form, comparison of policies","Only verbal disclosure","Approval from OIR"],a:1,e:"Replacement regulations require: Notice to existing insurer, agent must provide signed statement of replacement, comparative information on existing and proposed policies, insured must sign acknowledgment."},
+            {q:"Citizens Property Insurance Corporation:",o:["Is a private insurer","Is Florida's insurer of last resort for property insurance when coverage unavailable in private market","Offers lowest rates always","Isn't real"],a:1,e:"Citizens is state-created insurer of last resort for property insurance. Higher rates than private market. Depopulation programs move policies to private insurers when available."},
+            {q:"The Florida Hurricane Catastrophe Fund (FHCF):",o:["Pays claims directly to insureds","Provides reimbursement to insurers for hurricane losses, keeping rates lower","Is private","Covers only businesses"],a:1,e:"FHCF is state fund providing reimbursement to insurers for catastrophic hurricane losses. Funded by premiums collected from insurers. Helps keep rates lower and ensures capacity."},
+            {q:"Florida law requires hurricane deductibles to be:",o:["$500 flat","Percentage of Coverage A (2%, 5%, 10%, or higher)","$1,000 flat","Not required"],a:1,e:"Hurricane deductibles are percentage-based: 2%, 5%, 10% or higher of Coverage A dwelling limit. Applied per occurrence, per season in some policies. Higher deductible = lower premium."},
+            {q:"A 5% hurricane deductible on a home insured for $200,000 means:",o:["$500 deductible","$10,000 deductible","$5,000 deductible","$2,000 deductible"],a:1,e:"5% of $200,000 = $10,000. Insured pays first $10,000 of hurricane loss. Substantial out-of-pocket cost; important disclosure."},
+            {q:"Sinkhole coverage in Florida:",o:["Is always included","Catastrophic ground cover collapse is included; full sinkhole coverage requires endorsement","Is never available","Has no deductible"],a:1,e:"Catastrophic ground cover collapse (sudden, structural damage, evacuation ordered) = covered. Full sinkhole coverage (all sinkhole activity) requires separate endorsement. Expensive in sinkhole-prone areas."},
+            {q:"The National Flood Insurance Program (NFIP):",o:["Is private","Is federal program providing flood insurance; backed by US government","Covers only coastal floods","Isn't available in Florida"],a:1,e:"NFIP is federal program (FEMA) providing flood insurance. Standard policy limits: $250k building, $100k contents (residential). Mandatory in Special Flood Hazard Areas with federally backed mortgages."},
+            {q:"NFIP flood coverage has a waiting period of:",o:["No waiting period","30 days","60 days","90 days"],a:1,e:"30-day waiting period from application/payment to coverage effective. Exception: mortgage closing (0-day wait). Plan ahead—can't buy day before hurricane."},
+            {q:"Personal lines residential property in Florida can be canceled by insurer:",o:["Anytime for any reason","Only during first 90 days; after 90 days only for specific reasons (nonpayment, fraud, substantial increase in risk)","Never","Only with OIR approval"],a:1,e:"First 90 days: Cancel for any reason with 20 days notice. After 90 days: Can only cancel for: nonpayment (10 days notice minimum), fraud/misrepresentation, substantial increase in hazard, loss of reinsurance (120 days notice)."},
+            {q:"Nonrenewal of Florida personal lines property requires:",o:["No notice","120 days notice for non-hurricane season, 100 days for hurricane season (June 1-Nov 30)","30 days notice","OIR approval"],a:1,e:"Nonrenewal: 120 days advance notice (non-hurricane season), 100 days notice (hurricane season June 1-Nov 30). Must state reason. Protects homeowners from last-minute loss of coverage."},
+            {q:"During hurricane season (June 1-November 30), insurers generally:",o:["Can cancel anytime","Cannot cancel or nonrenew for hurricane-related reasons; moratorium on midterm cancellations","Must provide free coverage","Offer discounts"],a:1,e:"Informal moratorium during hurricane season: Insurers avoid midterm cancellations/nonrenewals to prevent homeowners from losing coverage with storm approaching. Nonrenewal requires 100-day notice."},
+            {q:"Cancellation for nonpayment of premium requires:",o:["No notice","Minimum 10 days notice","30 days notice","Immediate cancellation"],a:1,e:"Nonpayment cancellation: Minimum 10 days written notice. Some policies provide longer notice (20-30 days). Grace period allows insured to pay and maintain coverage."},
+            {q:"Florida requires insurers to offer discounts for:",o:["Nothing","Hurricane mitigation measures: impact-resistant glass, reinforced roofs, wind mitigation features","Cash payment only","Loyalty only"],a:1,e:"Mandatory discounts for wind mitigation: opening protection, roof covering, roof deck attachment, roof-to-wall connection, roof geometry, secondary water resistance. Inspections required."},
+            {q:"The Florida Office of Insurance Regulation (OIR):",o:["Sells insurance","Regulates insurance industry, approves rates/forms, licenses companies, enforces laws","Represents consumers only","Is federal"],a:1,e:"OIR regulates insurance in Florida: rate approval, form approval, company licensing/solvency, market conduct exams, enforcement. Part of Florida Department of Financial Services."},
+            {q:"The Florida Department of Financial Services (DFS):",o:["Is private","Oversees insurance regulation (OIR), agent licensing, consumer services, fraud investigations","Only handles taxes","Doesn't exist"],a:1,e:"DFS is state agency overseeing: OIR (company regulation), agent licensing, consumer assistance, fraud investigations, state fire marshal. One-stop for insurance regulation."},
+            {q:"A person who knowingly commits insurance fraud in Florida:",o:["Gets warning","Commits a felony punishable by fines and imprisonment","Pays small fine","Has no consequences"],a:1,e:"Insurance fraud is felony: fines up to $50,000+, imprisonment up to 30 years (depending on loss amount), restitution, license revocation. False claims, application fraud, staging accidents all prosecuted."},
+            {q:"Agents must maintain records of insurance transactions for:",o:["1 year","5 years","7 years","Forever"],a:1,e:"5-year record retention: All insurance records, correspondence, policies, applications, transactions must be maintained for at least 5 years. Available for OIR examination."},
+            {q:"The Florida Guaranty Association (FIGA):",o:["Guarantees all claims","Protects policyholders if insurer becomes insolvent, paying covered claims up to limits","Offers lowest rates","Is federal"],a:1,e:"FIGA protects FL policyholders when insurers fail. Pays covered claims up to statutory limits ($300k dwelling, etc.). Funded by assessments on solvent insurers. Doesn't cover all policies/lines."},
+            {q:"Flood insurance in Florida is primarily available through:",o:["All homeowners policies","NFIP or private flood insurers","Citizens only","Isn't available"],a:1,e:"Flood excluded from standard HO policies. Available through: NFIP (most common), private flood insurers (growing market). Both require separate policy/premium."},
+            {q:"Florida law requires insurers to provide claim forms within:",o:["30 days","Within reasonable time, typically 7-10 days of notice","60 days","No requirement"],a:1,e:"Insurers must provide claim forms promptly after notice of loss (typically within 7-10 days). Delays in providing forms can violate prompt payment statutes."},
+            {q:"Florida's prompt payment law requires insurers to:",o:["Pay immediately","Pay undisputed claims within 90 days, disputed within 60-90 days, or face penalties","Pay within 1 year","No time limits"],a:1,e:"Prompt payment: Undisputed claims = 90 days of proof of loss. Partial payments required within 60 days for undisputed portions. Delays trigger penalties, interest, attorney fees."},
+            {q:"If an insurer fails to timely pay a claim without justification, penalties may include:",o:["No penalties","Interest on claim, attorney fees, statutory penalties, bad faith damages","Small fine only","Warning"],a:1,e:"Bad faith penalties: 12% annual interest, claimant's attorney fees, statutory penalties, potential bad faith damages if egregious. Strong incentives for timely, fair claim handling."},
+            {q:"Assignment of benefits (AOB) in Florida:",o:["Is always allowed","Is controversial; policyholder assigns claim payment rights to contractor; abused in water damage/roofing; reforms enacted","Is prohibited","Has no issues"],a:1,e:"AOB allows policyholder to assign insurance benefits to contractor (roofer, water restoration). Abuse = inflated claims, lawsuits, skyrocketing rates. Reforms limit AOB abuse (notice requirements, fee restrictions)."},
+            {q:"Florida's valued policy law for total losses:",o:["Doesn't exist","Requires insurer to pay policy limit for total losses of buildings from specified perils (fire, lightning, windstorm), not ACV","Applies to all losses","Reduces payments"],a:1,e:"Valued policy law: For total losses from specified perils (fire, lightning, wind), insurer pays full policy limit, not depreciated ACV. Doesn't apply to partial losses or all perils."},
+            {q:"Homestead exemption in Florida:",o:["Is insurance","Protects primary residence from creditors; affects property taxes","Has no effect","Is federal"],a:1,e:"Homestead exemption: Protects primary residence equity from most creditors (not mortgages, taxes, liens). Also reduces property taxes. Constitutional protection. Important for financial planning."},
+            {q:"Florida law prohibits post-claim underwriting, meaning:",o:["Insurers can underwrite anytime","Insurers cannot cancel/deny claim based on information that should have been discovered during application if coverage in effect 90+ days","All underwriting prohibited","No restrictions"],a:1,e:"Post-claim underwriting ban: After 90 days of coverage, insurers can't deny claims based on underwriting issues they should have discovered at application (occupancy, construction, prior losses). Exceptions: fraud, intentional concealment."},
+            {q:"Sliding is:",o:["Legal practice","Illegal practice of including coverage not requested/authorized by applicant without proper disclosure","Standard procedure","Required"],a:1,e:"Sliding (prohibited): Adding coverages to policy without insured's knowledge or consent. Example: Charging for rental car coverage never requested. Form of fraud."},
+            {q:"Florida requires insurers to provide sinkhole loss inspections:",o:["Never","If insured reports possible sinkhole activity, insurer must provide neutral evaluation by engineer","Immediately always","At insurer's discretion only"],a:1,e:"Sinkhole inspection mandate: If insured suspects sinkhole, insurer must provide neutral engineer inspection within specified timeframe. Engineer's report binding. Protects homeowners from wrongful denials."},
+            {q:"Windstorm mitigation inspections in Florida:",o:["Are mandatory for all homes","Are voluntary; homeowner hires inspector to document wind mitigation features to qualify for discounts","Are free","Are prohibited"],a:1,e:"Voluntary wind mitigation inspections document: roof covering, roof deck attachment, roof-to-wall connection, opening protection, etc. Results qualify for premium discounts. Homeowner pays for inspection."},
+            {q:"Florida law requires disclosure of coverage limits to insureds:",o:["Never","At application and renewal; insureds must acknowledge understanding of limits, especially for replacement cost vs. actual coverage","Only at application","No disclosure required"],a:1,e:"Coverage limit disclosures required: Insurers must clearly disclose dwelling limits, replacement cost vs. actual, coinsurance requirements. Acknowledgment forms protect against post-loss disputes."},
+            {q:"Surplus lines insurance in Florida:",o:["Is standard insurance","Covers hard-to-place risks when admitted carriers won't; placed through surplus lines agents; not subject to all regulations","Is prohibited","Has no purpose"],a:1,e:"Surplus lines (non-admitted): For risks admitted carriers won't insure. Lower regulatory oversight, no guaranty fund protection. Placed through licensed surplus lines agents. Higher rates, broader coverage."},
+            {q:"Florida requires surplus lines agents to:",o:["Have standard 2-20 license","Have separate surplus lines license after holding 2-20 for specified time","No license needed","Be attorneys"],a:1,e:"Surplus lines agents need separate license, must follow eligibility export requirements, ensure admitted market diligently searched first. Higher commissions but more risk/responsibility."},
+            {q:"Controlled business in Florida means:",o:["Any business","Agent writing insurance primarily on self, family, employer; restricted to prevent self-dealing","Standard practice","Is illegal always"],a:1,e:"Controlled business restrictions: Agent can't write insurance primarily for self/family/employer (threshold varies). Prevents licensing solely for personal discounts. Monitored by OIR."},
+            {q:"Florida prohibits insurers from:",o:["Issuing policies","Using credit scores, criminal history, or other prohibited factors in underwriting unless actuarially justified and approved","Declining applicants","Setting rates"],a:1,e:"Protected classes and prohibited factors: Can't unfairly discriminate based on race, color, religion, marital status. Credit scoring allowed if actuarially justified and filed. Criminal history restrictions. Consumer protections strong."},
+            {q:"Mandatory mediation for residential property claims in Florida:",o:["Doesn't exist","Can be invoked by either party for disputed claims; non-binding but often resolves disputes","Is binding","Costs thousands"],a:1,e:"Mediation program: Either party can invoke for disputed residential property claims. DFS-administered, low/no cost. Non-binding but resolves many disputes before litigation. Saves time/money."},
+            {q:"Hurricane deductibles apply:",o:["To all wind damage year-round","Only to damage from named hurricanes or tropical storms as declared by National Hurricane Center","To tornadoes","Never"],a:1,e:"Hurricane deductible triggers: Named storm declared by National Hurricane Center. Some policies use triggers (windspeed, declarations). Regular deductible applies to non-hurricane wind. Know your policy's definition."},
+            {q:"Florida law requires insurers to explain coverage to applicants:",o:["Never","Agents must explain coverage, exclusions, limits, deductibles; duty to advise; errors & omissions liability","Only if asked","After sale only"],a:1,e:"Duty to advise: Agents must explain what is and isn't covered, limits, deductibles, exclusions. Failure to explain can result in E&O claims. Document explanations in writing."},
+            {q:"The Florida Life and Health Insurance Guaranty Association:",o:["Covers property insurance","Covers life and health insurance if insurer fails","Covers all insurance","Doesn't exist"],a:1,e:"Life and health guaranty association: Separate from FIGA. Protects life, annuity, health policyholders when insurers fail. Different limits and coverages than property guaranty."},
+            {q:"Florida requires notice of cancellation or nonrenewal to be:",o:["Verbal","Mailed to insured's last known address; proof of mailing required","Emailed only","Not necessary"],a:1,e:"Notice requirements: Written notice mailed to insured's last known address. Proof of mailing required. Notice period depends on reason (10 days nonpayment, 45-120 days nonrenewal). Failure to properly notice = coverage continues."},
+            {q:"When insured dies, Florida property policies:",o:["Terminate immediately","Continue to cover legal representative/estate for remainder of term","Require immediate renewal","Void"],a:1,e:"Death of insured: Coverage continues for legal representative, estate, or named beneficiaries for policy term. Protects property during estate administration. Renewal may require new underwriting."},
+            {q:"Florida's take-out bonus program:",o:["Gives free insurance","Encourages/rewards insurers taking policies out of Citizens; reduces state exposure","Increases rates","Doesn't exist"],a:1,e:"Depopulation programs: Incentives for private insurers to assume Citizens policies. Reduces taxpayer exposure to hurricane losses. Controversial but reduces Citizens' massive exposure."},
+            {q:"Citizens can:",o:["Offer lowest rates always","Charge surcharges on policies if deficits occur from catastrophic losses","Never assess policyholders","Provide free coverage"],a:1,e:"Citizens surcharges: If claims exceed reserves/reinsurance, Citizens can assess ALL Florida property policyholders (Citizens and private) to fund deficits. Uncapped exposure. Major concern."},
+            {q:"Florida law requires insurers to give credit for:",o:["Nothing","Prior continuous coverage (without lapse) when issuing new policy","Age only","Loyalty only"],a:1,e:"Continuous coverage credit: Insurers must give credit for prior continuous coverage without lapse when underwriting new policy. Encourages maintaining coverage, rewards stability."},
+            {q:"Mandatory coverage offerings in Florida homeowners policies include:",o:["Only basic coverage","Insurers must offer coverage for ordinance or law, personal property replacement cost, and other optional coverages","Nothing mandatory","Only liability"],a:1,e:"Mandatory offers: Insurers must offer (doesn't have to accept): ordinance or law, personal property replacement cost, mold above minimum limits, sinkhole. Insured can reject in writing."},
+            {q:"Florida law requires insurers to:",o:["Pay all claims","Investigate claims promptly, communicate status regularly, pay or deny within specified timeframes","Deny claims automatically","Ignore claims"],a:1,e:"Claim handling requirements: Prompt investigation, regular communication, timely decisions. Must acknowledge claims within specified days, investigate promptly, pay/deny within 90 days (undisputed). Violations = penalties."},
+            {q:"Public adjusters in Florida:",o:["Work for insurers","Are licensed to represent insureds in negotiating claims; paid percentage of settlement","Are illegal","Work for free"],a:1,e:"Public adjusters: Licensed professionals representing insureds (not insurers) in claim settlements. Paid percentage (10-20%) of recovery. Must have license, follow regulations. Help with complex/disputed claims."},
+            {q:"Florida prohibits public adjusters from:",o:["Advertising","Soliciting during state of emergency, taking excessive fees, engaging in prohibited practices","Negotiating claims","Being licensed"],a:1,e:"Public adjuster restrictions: Can't solicit during state of emergency (first contacts), limited fee percentages, must have written contracts, prohibited from steering to contractors, must be licensed."},
+            {q:"Emergency adjusters in Florida:",o:["Work year-round","Temporary licenses issued after catastrophic events to handle surge of claims; strict requirements","Are permanent","Don't exist"],a:1,e:"Emergency adjuster licenses: Temporary licenses issued after governor-declared emergencies. Out-of-state adjusters can work in Florida temporarily. Helps handle catastrophic claim volume. Must still meet qualifications."},
+            {q:"Florida requires insurers to offer premium payment plans:",o:["No plans required","Must offer installment payment options (monthly, quarterly, semi-annual); can charge fees","Must offer free monthly payments","Cash only"],a:1,e:"Payment plan requirements: Insurers must offer payment options beyond annual. Can charge installment fees. Can cancel for nonpayment (10-day notice). Protects affordability for consumers."},
+            {q:"Insurance fraud units (IFUs) in Florida:",o:["Don't exist","DFS operates fraud division investigating insurance fraud; agents must report suspected fraud","Are private","Are voluntary"],a:1,e:"DFS Division of Investigative and Forensic Services: Investigates insurance fraud. Agents required to report suspected fraud (immunity from liability for good-faith reports). Aggressive fraud prosecution."},
+            {q:"Violations of insurance law in Florida can result in:",o:["Warning only","License suspension/revocation, fines up to $5,000 per violation, criminal charges, restitution","No penalties","License probation only"],a:1,e:"Penalties: License suspension/revocation, fines up to $5,000+ per violation, cease and desist orders, criminal prosecution (felony fraud), restitution to victims. OIR has broad enforcement powers."},
+            {q:"Administrative actions by OIR can include:",o:["Only warnings","Fines, license suspension/revocation, cease and desist, consent orders, emergency orders","No actions","Jail time"],a:1,e:"OIR administrative powers: Fines, license suspension/revocation, probation, continuing education requirements, cease and desist, emergency orders (immediate threat to public), consent orders (settlements). Doesn't include jail (criminal)."},
+            {q:"Florida law requires insurers to:",o:["Hide policy terms","Provide policies in plain language, readable format; avoid unnecessary complexity","Use complex legal language","Never provide policies"],a:1,e:"Plain language statutes: Policies must be clear, readable, organized logically. Avoid legalese where possible. Helps consumers understand coverage. OIR reviews forms for clarity."},
+            {q:"The McCarran-Ferguson Act:",o:["Regulates banks","Affirms state regulation of insurance; federal antitrust laws have limited application to insurance","Prohibits insurance","Is Florida law"],a:1,e:"McCarran-Ferguson (federal): Declares insurance is regulated by states, not federal government. Federal antitrust laws apply only to extent states don't regulate. Foundation of state-based insurance regulation."},
+            {q:"Florida law addresses roof coverage by:",o:["Ignoring roofs","Requiring certain disclosures about roof age, repair vs. replacement coverage, depreciation methods","Prohibiting roof coverage","Offering free roofs"],a:1,e:"Roof coverage disclosures: Insurers must clearly explain: repair vs. replacement coverage, depreciation method (ACV vs. RC), roof age impact on coverage/premiums. Scheduled roof replacement (older roofs = ACV only). Prevents post-loss disputes."},
+            {q:"Pollutant cleanup and removal in Florida property policies:",o:["Has unlimited coverage","Is limited or excluded; typically limited to $10,000-$25,000 for covered losses","Is free","Covers all pollution"],a:1,e:"Pollution/mold limits: Standard policies limit fungi/bacteria cleanup ($10k-$25k typical) and pollutant cleanup. Full coverage requires endorsements. Result of major mold/pollution claims."},
+            {q:"Florida's protection for insured's agent selection:",o:["Doesn't exist","Insurers cannot mandate that insureds use specific agents; consumer choice protected","Requires using insurer's agent","Requires attorney approval"],a:1,e:"Agent selection protection: Insureds choose their own agent. Insurers can't condition coverage on using specific agency. Protects independent agency system and consumer choice."},
+            {q:"The Florida Insurance Code is found in:",o:["Federal law only","Florida Statutes Title XXXVII (Chapters 624-632, 626-632, 440-442, etc.)","No written law","Local ordinances"],a:1,e:"Florida Statutes Title XXXVII: Comprehensive insurance code. Chapter 626 (agent licensing), 627 (property/casualty rates/policy provisions), 624 (general insurance provisions), 440 (workers comp). Study these for exam."},
+            {q:"Florida requires insurers to participate in:",o:["Nothing","Florida Hurricane Catastrophe Fund (FHCF), Florida Insurance Guaranty Association (FIGA), other mandatory mechanisms","Only if they want","Federal programs only"],a:1,e:"Mandatory participation: All admitted property insurers must participate in FHCF (reimbursement program). All insurers must participate in guaranty associations. Spreads risk, ensures capacity/solvency."},
+            {q:"Admitted vs. non-admitted (surplus lines) insurers in Florida:",o:["No difference","Admitted = licensed by Florida, rates/forms approved, guaranty fund coverage; Non-admitted = not licensed in FL, fewer protections, higher rates, broader coverage","Surplus lines are better always","Admitted doesn't exist"],a:1,e:"Admitted insurers: Fully licensed, rates/forms approved by OIR, guaranty association coverage, strict regulation. Non-admitted (surplus lines): Not FL-licensed, used when admitted won't cover, no guaranty fund, fewer consumer protections. Each has purpose."},
+            {q:"Florida law regarding loss payees (mortgagees):",o:["Doesn't address them","Protects mortgagee even if insured violates policy terms; mortgagee can still recover","Prohibits loss payees","Requires separate policies"],a:1,e:"Mortgagee clause protections: Mortgagee's rights not affected by insured's policy violations (fraud, neglect, arson). Loss payment goes to both insured and mortgagee. Protects lender's collateral interest."},
+            {q:"Appraisal provisions in Florida property policies:",o:["Don't exist","Allow either party to invoke appraisal process when disagreeing on loss amount (not coverage); binding determination","Are optional","Require court"],a:1,e:"Appraisal clause: When parties disagree on loss value (amount of damage), either can invoke appraisal. Each selects appraiser, appraisers select umpire. Agreement of any two binds both parties. Resolves valuation disputes without litigation. Doesn't determine coverage—only amount if covered."},
+            {q:"Florida statute of limitations for property insurance claims:",o:["1 year","5 years from loss occurrence","2 years","10 years"],a:1,e:"5-year statute of limitations: Lawsuits for property insurance claims must be filed within 5 years of loss occurrence. Failure to sue within 5 years = barred. Policy may have shorter internal timeframes for filing claim (notice provisions)."},
+            {q:"Florida's file and use law for property insurance rates means:",o:["Insurers set rates freely","Insurers file rates with OIR and can use immediately; OIR reviews after and can disapprove","Rates require prior approval","No rate regulation"],a:1,e:"File and use: Insurers file rate changes with OIR and can implement immediately without waiting for approval. OIR reviews afterward and can disapprove if excessive, inadequate, or unfairly discriminatory. Balances speed and oversight."},
+            {q:"The Office of Insurance Regulation (OIR) can:",o:["Sell insurance","Examine insurer financial condition, market conduct, approve rates/forms, enforce laws, revoke licenses","Only approve forms","Nothing"],a:1,e:"OIR powers: Financial exams (solvency), market conduct exams (business practices), rate/form review, license companies, enforcement actions, rule-making, consumer protection. Comprehensive regulatory authority."},
+            {q:"Fraudulent insurance acts include:",o:["Only false claims","False claims, application fraud, agent misrepresentation, premium theft, staged accidents, inflated estimates","Honest mistakes","Accidental errors"],a:1,e:"Insurance fraud (Chapter 817.234 FS): False/fraudulent claims, false statements in applications, misrepresenting facts to obtain benefits, insurance premium theft, staged accidents, inflated bills. Both hard fraud (false claims) and soft fraud (exaggerations). All prosecutable."},
+            {q:"Florida law requires E&O insurance for agents:",o:["Always mandatory","Not mandatory but strongly recommended; protects agents from professional liability claims","Is prohibited","Is free"],a:1,e:"E&O insurance: Not mandatory in Florida but strongly recommended. Protects agents from professional liability (failure to explain coverage, missed deadlines, errors). Many agencies require it. Protects personal assets."},
+            {q:"Florida's My Safe Florida Home Program:",o:["Gives free homes","Provided grants/wind mitigation inspections to help homeowners retrofit; reduced hurricane damage/insurance costs","Is still running","Never existed"],a:1,e:"My Safe Florida Home: State program that provided free wind mitigation inspections and grants for hurricane retrofits (impact glass, roof reinforcement). Goal: reduce hurricane losses and insurance costs. Program ended but similar initiatives continue."}
         ];
-
-        let currentQuestion = 0;
-        let score = 0;
-        let wrong = [];
-        let streak = 0;
-        let bestStreak = 0;
-
-        function loadQuestion() {
-            const q = questions[currentQuestion];
-            document.getElementById('current').textContent = currentQuestion + 1;
-            document.getElementById('total').textContent = questions.length;
-            document.getElementById('question').textContent = q.q;
-            
-            const optionsHtml = q.o.map((opt, idx) => `
-                <div class="option" onclick="selectAnswer(${idx})">
-                    <div class="option-letter">${String.fromCharCode(65 + idx)}</div>
-                    <div>${opt}</div>
-                </div>
-            `).join('');
-            document.getElementById('options').innerHTML = optionsHtml;
-            
-            document.getElementById('explanation').classList.remove('show');
-            document.getElementById('next-btn').style.display = 'none';
-            
-            const progress = ((currentQuestion) / questions.length) * 100;
-            document.getElementById('progress').style.width = progress + '%';
-        }
-
-        function selectAnswer(idx) {
-            const q = questions[currentQuestion];
-            const options = document.querySelectorAll('.option');
-            
-            options.forEach(opt => opt.classList.add('disabled'));
-            
-            if (idx === q.a) {
-                options[idx].classList.add('correct');
-                score++;
-                streak++;
-                bestStreak = Math.max(bestStreak, streak);
-                document.getElementById('score').textContent = score;
-                document.getElementById('streak').textContent = streak;
-            } else {
-                options[idx].classList.add('wrong');
-                options[q.a].classList.add('correct');
-                wrong.push({...q, chosen: idx});
-                streak = 0;
-                document.getElementById('streak').textContent = streak;
-            }
-            
-            document.getElementById('explanation-text').textContent = q.e;
-            document.getElementById('explanation').classList.add('show');
-            document.getElementById('next-btn').style.display = 'block';
-        }
-
-        document.getElementById('next-btn').onclick = function() {
-            currentQuestion++;
-            if (currentQuestion < questions.length) {
-                loadQuestion();
-            } else {
-                showResults();
-            }
-        };
-
-        function showResults() {
-            document.getElementById('quiz').style.display = 'none';
-            document.getElementById('results').style.display = 'block';
-            
-            const percent = Math.round((score / questions.length) * 100);
-            document.getElementById('final-score').textContent = percent + '%';
-            document.getElementById('percent-score').textContent = percent + '%';
-            document.getElementById('correct-count').textContent = `${score}/${questions.length}`;
-            document.getElementById('best-streak').textContent = bestStreak;
-            
-            const title = percent >= 70 ? '🎉 PASSING SCORE!' : percent >= 60 ? '📚 ALMOST THERE!' : '💪 KEEP STUDYING!';
-            document.getElementById('results-title').textContent = title;
-            
-            if (wrong.length > 0) {
-                const missedHtml = `
-                    <div class="missed-questions">
-                        <h3 style="margin-bottom: 20px; font-size: 1.5rem;">Review Missed Questions (${wrong.length})</h3>
-                        ${wrong.map(w => `
-                            <div class="missed-question">
-                                <div style="font-weight: 700; margin-bottom: 10px;">${w.q}</div>
-                                <div style="color: #dc2626; margin-bottom: 5px;">❌ Your answer: ${w.o[w.chosen]}</div>
-                                <div style="color: #059669; margin-bottom: 10px;">✅ Correct: ${w.o[w.a]}</div>
-                                <div style="font-style: italic; color: #4b5563;">${w.e}</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-                document.getElementById('missed-container').innerHTML = missedHtml;
-            }
-        }
-
+        let currentQuestion=0,score=0,wrong=[],streak=0,bestStreak=0;
+        function loadQuestion(){const q=questions[currentQuestion];document.getElementById('current').textContent=currentQuestion+1;document.getElementById('total').textContent=questions.length;document.getElementById('question').textContent=q.q;const optionsHtml=q.o.map((opt,idx)=>`<div class="option" onclick="selectAnswer(${idx})"><div class="option-letter">${String.fromCharCode(65+idx)}</div><div>${opt}</div></div>`).join('');document.getElementById('options').innerHTML=optionsHtml;document.getElementById('explanation').classList.remove('show');document.getElementById('next-btn').style.display='none';document.getElementById('progress').style.width=((currentQuestion)/questions.length)*100+'%';}
+        function selectAnswer(idx){const q=questions[currentQuestion];const options=document.querySelectorAll('.option');options.forEach(opt=>opt.classList.add('disabled'));if(idx===q.a){options[idx].classList.add('correct');score++;streak++;bestStreak=Math.max(bestStreak,streak);document.getElementById('score').textContent=score;document.getElementById('streak').textContent=streak;}else{options[idx].classList.add('wrong');options[q.a].classList.add('correct');wrong.push({...q,chosen:idx});streak=0;document.getElementById('streak').textContent=streak;}document.getElementById('explanation-text').textContent=q.e;document.getElementById('explanation').classList.add('show');document.getElementById('next-btn').style.display='block';}
+        document.getElementById('next-btn').onclick=function(){currentQuestion++;if(currentQuestion<questions.length){loadQuestion();}else{showResults();}};
+        function showResults(){document.getElementById('quiz').style.display='none';document.getElementById('results').style.display='block';const percent=Math.round((score/questions.length)*100);document.getElementById('final-score').textContent=percent+'%';document.getElementById('percent-score').textContent=percent+'%';document.getElementById('correct-count').textContent=`${score}/${questions.length}`;document.getElementById('best-streak').textContent=bestStreak;const title=percent>=70?'🎉 PASSING!':percent>=60?'📚 CLOSE!':'💪 KEEP STUDYING!';document.getElementById('results-title').textContent=title;if(wrong.length>0){const missedHtml=`<div class="missed-questions"><h3 style="margin-bottom:20px;font-size:1.5rem;">Review Missed (${wrong.length})</h3>${wrong.map(w=>`<div class="missed-question"><div style="font-weight:700;margin-bottom:10px;">${w.q}</div><div style="color:#dc2626;margin-bottom:5px;">❌ Your: ${w.o[w.chosen]}</div><div style="color:#059669;margin-bottom:10px;">✅ Correct: ${w.o[w.a]}</div><div style="font-style:italic;color:#4b5563;">${w.e}</div></div>`).join('')}</div>`;document.getElementById('missed-container').innerHTML=missedHtml;}}
         loadQuestion();
     </script>
 </body>
